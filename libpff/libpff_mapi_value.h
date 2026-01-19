@@ -36,6 +36,38 @@ int libpff_mapi_value_data_contains_zero_bytes(
      size_t data_size,
      libcerror_error_t **error );
 
+int libpff_mapi_value_get_number_of_byte_order_marks(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     size_t *number_of_byte_order_marks,
+     libcerror_error_t **error );
+
+int libpff_mapi_value_get_utf16_data_as_utf8_string_size(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     size_t *utf8_string_size,
+     libcerror_error_t **error );
+
+int libpff_mapi_value_get_utf16_data_as_utf8_string(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     uint8_t *utf8_string,
+     size_t utf8_string_size,
+     libcerror_error_t **error );
+
+int libpff_mapi_value_get_utf16_data_as_utf16_string_size(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     size_t *utf16_string_size,
+     libcerror_error_t **error );
+
+int libpff_mapi_value_get_utf16_data_as_utf16_string(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     uint16_t *utf16_string,
+     size_t utf16_string_size,
+     libcerror_error_t **error );
+
 int libpff_mapi_value_get_data_as_utf8_string_size(
      uint32_t value_type,
      const uint8_t *value_data,

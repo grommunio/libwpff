@@ -83,6 +83,425 @@ int libpff_mapi_value_data_contains_zero_bytes(
 	return( 0 );
 }
 
+/* Determines the number of byte order marks at the start of an UTF-16 little-endian string
+ * A string value is stored without a byte order mark ([MS-OXCDATA] 2.11.1),
+ * hence U+FEFF or U+FFFE at its start are characters of the string
+ * Note that libuna treats the first one as the byte order mark of a stream
+ * and leaves it out
+ * Returns 1 if successful or -1 on error
+ */
+int libpff_mapi_value_get_number_of_byte_order_marks(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     size_t *number_of_byte_order_marks,
+     libcerror_error_t **error )
+{
+	static char *function    = "libpff_mapi_value_get_number_of_byte_order_marks";
+	size_t value_data_offset = 0;
+
+	if( value_data == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid value data.",
+		 function );
+
+		return( -1 );
+	}
+	if( value_data_size > (size_t) SSIZE_MAX )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_EXCEEDS_MAXIMUM,
+		 "%s: invalid value data size value exceeds maximum.",
+		 function );
+
+		return( -1 );
+	}
+	if( number_of_byte_order_marks == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid number of byte order marks.",
+		 function );
+
+		return( -1 );
+	}
+	while( ( value_data_offset + 1 ) < value_data_size )
+	{
+		if( ( ( value_data[ value_data_offset ] != 0xff )
+		  ||  ( value_data[ value_data_offset + 1 ] != 0xfe ) )
+		 && ( ( value_data[ value_data_offset ] != 0xfe )
+		  ||  ( value_data[ value_data_offset + 1 ] != 0xff ) ) )
+		{
+			break;
+		}
+		value_data_offset += 2;
+	}
+	*number_of_byte_order_marks = value_data_offset / 2;
+
+	return( 1 );
+}
+
+/* Retrieves the size of an UTF-16 little-endian string value formatted as an UTF-8 string
+ * The returned size includes the end of string character
+ * Returns 1 if successful or -1 on error
+ */
+int libpff_mapi_value_get_utf16_data_as_utf8_string_size(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     size_t *utf8_string_size,
+     libcerror_error_t **error )
+{
+	static char *function             = "libpff_mapi_value_get_utf16_data_as_utf8_string_size";
+	size_t number_of_byte_order_marks = 0;
+
+	if( libpff_mapi_value_get_number_of_byte_order_marks(
+	     value_data,
+	     value_data_size,
+	     &number_of_byte_order_marks,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to determine number of byte order marks.",
+		 function );
+
+		return( -1 );
+	}
+	if( libuna_utf8_string_size_from_utf16_stream(
+	     &( value_data[ number_of_byte_order_marks * 2 ] ),
+	     value_data_size - ( number_of_byte_order_marks * 2 ),
+	     LIBUNA_ENDIAN_LITTLE,
+	     utf8_string_size,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to determine size of UTF-8 string.",
+		 function );
+
+		return( -1 );
+	}
+	if( number_of_byte_order_marks > 0 )
+	{
+		/* Nothing after the byte order marks: the size lacks the end of string character
+		 */
+		if( *utf8_string_size == 0 )
+		{
+			*utf8_string_size = 1;
+		}
+		/* U+FEFF and U+FFFE are 3 bytes in UTF-8
+		 */
+		*utf8_string_size += number_of_byte_order_marks * 3;
+	}
+	return( 1 );
+}
+
+/* Retrieves an UTF-16 little-endian string value formatted as an UTF-8 string
+ * The size should include the end of string character
+ * Returns 1 if successful or -1 on error
+ */
+int libpff_mapi_value_get_utf16_data_as_utf8_string(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     uint8_t *utf8_string,
+     size_t utf8_string_size,
+     libcerror_error_t **error )
+{
+	static char *function             = "libpff_mapi_value_get_utf16_data_as_utf8_string";
+	size_t number_of_byte_order_marks = 0;
+	size_t utf8_string_index          = 0;
+	size_t value_data_offset          = 0;
+
+	if( utf8_string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid UTF-8 string.",
+		 function );
+
+		return( -1 );
+	}
+	if( libpff_mapi_value_get_number_of_byte_order_marks(
+	     value_data,
+	     value_data_size,
+	     &number_of_byte_order_marks,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to determine number of byte order marks.",
+		 function );
+
+		return( -1 );
+	}
+	if( number_of_byte_order_marks == 0 )
+	{
+		if( libuna_utf8_string_copy_from_utf16_stream(
+		     utf8_string,
+		     utf8_string_size,
+		     value_data,
+		     value_data_size,
+		     LIBUNA_ENDIAN_LITTLE,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+			 "%s: unable to copy value data to UTF-8 string.",
+			 function );
+
+			return( -1 );
+		}
+		return( 1 );
+	}
+	if( ( utf8_string_size > (size_t) SSIZE_MAX )
+	 || ( ( number_of_byte_order_marks * 3 ) >= utf8_string_size ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+		 "%s: UTF-8 string too small.",
+		 function );
+
+		return( -1 );
+	}
+	while( number_of_byte_order_marks > 0 )
+	{
+		/* U+FEFF is stored as 0xff 0xfe and U+FFFE as 0xfe 0xff
+		 */
+		utf8_string[ utf8_string_index++ ] = 0xef;
+
+		if( value_data[ value_data_offset ] == 0xff )
+		{
+			utf8_string[ utf8_string_index++ ] = 0xbb;
+			utf8_string[ utf8_string_index++ ] = 0xbf;
+		}
+		else
+		{
+			utf8_string[ utf8_string_index++ ] = 0xbf;
+			utf8_string[ utf8_string_index++ ] = 0xbe;
+		}
+		value_data_offset += 2;
+
+		number_of_byte_order_marks--;
+	}
+	utf8_string[ utf8_string_index ] = 0;
+
+	if( ( value_data_size - value_data_offset ) >= 2 )
+	{
+		if( libuna_utf8_string_with_index_copy_from_utf16_stream(
+		     utf8_string,
+		     utf8_string_size,
+		     &utf8_string_index,
+		     &( value_data[ value_data_offset ] ),
+		     value_data_size - value_data_offset,
+		     LIBUNA_ENDIAN_LITTLE,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+			 "%s: unable to copy value data to UTF-8 string.",
+			 function );
+
+			return( -1 );
+		}
+	}
+	return( 1 );
+}
+
+/* Retrieves the size of an UTF-16 little-endian string value formatted as an UTF-16 string
+ * The returned size includes the end of string character
+ * Returns 1 if successful or -1 on error
+ */
+int libpff_mapi_value_get_utf16_data_as_utf16_string_size(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     size_t *utf16_string_size,
+     libcerror_error_t **error )
+{
+	static char *function             = "libpff_mapi_value_get_utf16_data_as_utf16_string_size";
+	size_t number_of_byte_order_marks = 0;
+
+	if( libpff_mapi_value_get_number_of_byte_order_marks(
+	     value_data,
+	     value_data_size,
+	     &number_of_byte_order_marks,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to determine number of byte order marks.",
+		 function );
+
+		return( -1 );
+	}
+	if( libuna_utf16_string_size_from_utf16_stream(
+	     &( value_data[ number_of_byte_order_marks * 2 ] ),
+	     value_data_size - ( number_of_byte_order_marks * 2 ),
+	     LIBUNA_ENDIAN_LITTLE,
+	     utf16_string_size,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to determine size of UTF-16 string.",
+		 function );
+
+		return( -1 );
+	}
+	if( number_of_byte_order_marks > 0 )
+	{
+		/* Nothing after the byte order marks: the size lacks the end of string character
+		 */
+		if( *utf16_string_size == 0 )
+		{
+			*utf16_string_size = 1;
+		}
+		*utf16_string_size += number_of_byte_order_marks;
+	}
+	return( 1 );
+}
+
+/* Retrieves an UTF-16 little-endian string value formatted as an UTF-16 string
+ * The size should include the end of string character
+ * Returns 1 if successful or -1 on error
+ */
+int libpff_mapi_value_get_utf16_data_as_utf16_string(
+     const uint8_t *value_data,
+     size_t value_data_size,
+     uint16_t *utf16_string,
+     size_t utf16_string_size,
+     libcerror_error_t **error )
+{
+	static char *function             = "libpff_mapi_value_get_utf16_data_as_utf16_string";
+	size_t number_of_byte_order_marks = 0;
+	size_t utf16_string_index         = 0;
+	size_t value_data_offset          = 0;
+
+	if( utf16_string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid UTF-16 string.",
+		 function );
+
+		return( -1 );
+	}
+	if( libpff_mapi_value_get_number_of_byte_order_marks(
+	     value_data,
+	     value_data_size,
+	     &number_of_byte_order_marks,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to determine number of byte order marks.",
+		 function );
+
+		return( -1 );
+	}
+	if( number_of_byte_order_marks == 0 )
+	{
+		if( libuna_utf16_string_copy_from_utf16_stream(
+		     utf16_string,
+		     utf16_string_size,
+		     value_data,
+		     value_data_size,
+		     LIBUNA_ENDIAN_LITTLE,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+			 "%s: unable to copy value data to UTF-16 string.",
+			 function );
+
+			return( -1 );
+		}
+		return( 1 );
+	}
+	if( ( utf16_string_size > (size_t) ( SSIZE_MAX / 2 ) )
+	 || ( number_of_byte_order_marks >= utf16_string_size ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+		 "%s: UTF-16 string too small.",
+		 function );
+
+		return( -1 );
+	}
+	while( number_of_byte_order_marks > 0 )
+	{
+		/* U+FEFF is stored as 0xff 0xfe and U+FFFE as 0xfe 0xff
+		 */
+		if( value_data[ value_data_offset ] == 0xff )
+		{
+			utf16_string[ utf16_string_index++ ] = 0xfeff;
+		}
+		else
+		{
+			utf16_string[ utf16_string_index++ ] = 0xfffe;
+		}
+		value_data_offset += 2;
+
+		number_of_byte_order_marks--;
+	}
+	utf16_string[ utf16_string_index ] = 0;
+
+	if( ( value_data_size - value_data_offset ) >= 2 )
+	{
+		if( libuna_utf16_string_with_index_copy_from_utf16_stream(
+		     utf16_string,
+		     utf16_string_size,
+		     &utf16_string_index,
+		     &( value_data[ value_data_offset ] ),
+		     value_data_size - value_data_offset,
+		     LIBUNA_ENDIAN_LITTLE,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+			 "%s: unable to copy value data to UTF-16 string.",
+			 function );
+
+			return( -1 );
+		}
+	}
+	return( 1 );
+}
+
 /* Retrieves the size of the MAPI value formatted as an UTF-8 string
  * The returned size includes the end of string character
  * Returns 1 if successful or -1 on error
@@ -152,10 +571,9 @@ int libpff_mapi_value_get_data_as_utf8_string_size(
 	 */
 	if( is_ascii_string == 0 )
 	{
-		result = libuna_utf8_string_size_from_utf16_stream(
+		result = libpff_mapi_value_get_utf16_data_as_utf8_string_size(
 		          value_data,
 		          value_data_size,
-		          LIBUNA_ENDIAN_LITTLE,
 		          utf8_string_size,
 		          error );
 	}
@@ -298,12 +716,11 @@ int libpff_mapi_value_get_data_as_utf8_string(
 	 */
 	if( is_ascii_string == 0 )
 	{
-		result = libuna_utf8_string_copy_from_utf16_stream(
-		          utf8_string,
-		          utf8_string_size,
+		result = libpff_mapi_value_get_utf16_data_as_utf8_string(
 		          value_data,
 		          value_data_size,
-		          LIBUNA_ENDIAN_LITTLE,
+		          utf8_string,
+		          utf8_string_size,
 		          error );
 	}
 	/* Codepage 65000 represents UTF-7
@@ -425,10 +842,9 @@ int libpff_mapi_value_get_data_as_utf16_string_size(
 	 */
 	if( is_ascii_string == 0 )
 	{
-		result = libuna_utf16_string_size_from_utf16_stream(
+		result = libpff_mapi_value_get_utf16_data_as_utf16_string_size(
 		          value_data,
 		          value_data_size,
-		          LIBUNA_ENDIAN_LITTLE,
 		          utf16_string_size,
 		          error );
 	}
@@ -571,12 +987,11 @@ int libpff_mapi_value_get_data_as_utf16_string(
 	 */
 	if( is_ascii_string == 0 )
 	{
-		result = libuna_utf16_string_copy_from_utf16_stream(
-		          utf16_string,
-		          utf16_string_size,
+		result = libpff_mapi_value_get_utf16_data_as_utf16_string(
 		          value_data,
 		          value_data_size,
-		          LIBUNA_ENDIAN_LITTLE,
+		          utf16_string,
+		          utf16_string_size,
 		          error );
 	}
 	/* Codepage 65000 represents UTF-7
