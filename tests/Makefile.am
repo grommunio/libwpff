@@ -628,13 +628,16 @@ pff_test_multi_value_LDADD = \
 	@LIBCERROR_LIBADD@
 
 pff_test_name_to_id_map_entry_SOURCES = \
+	pff_test_libcerror.h \
 	pff_test_libpff.h \
 	pff_test_macros.h \
+	pff_test_memory.h \
 	pff_test_name_to_id_map_entry.c \
 	pff_test_unused.h
 
 pff_test_name_to_id_map_entry_LDADD = \
-	../libpff/libpff.la
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
 
 pff_test_notify_SOURCES = \
 	pff_test_libcerror.h \

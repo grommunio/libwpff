@@ -114,6 +114,7 @@ int libpff_name_to_id_map_entry_read(
      size_t name_to_id_map_class_identifiers_data_size,
      uint8_t *name_to_id_map_strings_data,
      size_t name_to_id_map_strings_data_size,
+     uint8_t file_type,
      libcerror_error_t **error );
 
 int libpff_name_to_id_map_entry_get_entry_by_identifier(
