@@ -186,3 +186,102 @@ ssize_t libpff_encryption_decrypt(
 	return( (ssize_t) data_offset );
 }
 
+/* Encrypts the data, the inverse of libpff_encryption_decrypt
+ * The data is encrypted in place, the key is the lower 32-bit of the block identifier
+ * Also see [MS-PST] 5.1 and 5.2
+ * Returns the number of bytes of data encrypted or -1 on error
+ */
+ssize_t libpff_encryption_encrypt(
+         uint8_t encryption_type,
+         uint32_t key,
+         uint8_t *data,
+         size_t data_size,
+         libcerror_error_t **error )
+{
+	static char *function = "libpff_encryption_encrypt";
+	size_t data_offset    = 0;
+	uint16_t salt         = 0;
+	uint8_t index         = 0;
+	uint8_t upper_salt    = 0;
+	uint8_t lower_salt    = 0;
+
+	if( ( encryption_type != LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE )
+	 && ( encryption_type != LIBPFF_ENCRYPTION_TYPE_NONE )
+	 && ( encryption_type != LIBPFF_ENCRYPTION_TYPE_HIGH ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: unsupported encryption type.",
+		 function );
+
+		return( -1 );
+	}
+	if( data == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid data.",
+		 function );
+
+		return( -1 );
+	}
+	if( data_size > (size_t) SSIZE_MAX )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_EXCEEDS_MAXIMUM,
+		 "%s: invalid data size value exceeds maximum.",
+		 function );
+
+		return( -1 );
+	}
+	if( encryption_type == LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE )
+	{
+		/* The high1 transposition array is the inverse of the compressible one
+		 */
+		for( data_offset = 0;
+		     data_offset < data_size;
+		     data_offset++ )
+		{
+			index               = data[ data_offset ];
+			data[ data_offset ] = libpff_encryption_high1[ index ];
+		}
+	}
+	else if( encryption_type == LIBPFF_ENCRYPTION_TYPE_NONE )
+	{
+		data_offset = data_size;
+	}
+	else if( encryption_type == LIBPFF_ENCRYPTION_TYPE_HIGH )
+	{
+		/* The high2 transposition array is its own inverse, which makes
+		 * the cyclic transformation identical in both directions
+		 */
+		salt = (uint16_t) ( ( ( key & 0xffff0000UL ) >> 16 ) ^ ( key & 0x0000ffffUL ) );
+
+		for( data_offset = 0;
+		     data_offset < data_size;
+		     data_offset++ )
+		{
+			lower_salt          = (uint8_t) ( salt & 0x00ff );
+			upper_salt          = (uint8_t) ( ( salt & 0xff00 ) >> 8 );
+			index               = data[ data_offset ];
+			index               = (uint8_t) ( index + lower_salt );
+			index               = libpff_encryption_high1[ index ];
+			index               = (uint8_t) ( index + upper_salt );
+			index               = libpff_encryption_high2[ index ];
+			index               = (uint8_t) ( index - upper_salt );
+			index               = libpff_encryption_compressible[ index ];
+			index               = (uint8_t) ( index - lower_salt );
+			data[ data_offset ] = index;
+
+			salt++;
+		}
+	}
+	return( (ssize_t) data_offset );
+}
+

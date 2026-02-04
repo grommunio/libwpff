@@ -413,6 +413,324 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libpff_encryption_encrypt function
+ * Returns 1 if successful or 0 if not
+ */
+int pff_test_encryption_encrypt(
+     void )
+{
+	uint8_t data[ 4096 ];
+	uint8_t expected_data[ 4096 ];
+
+	uint8_t encryption_types[ 3 ] = {
+		LIBPFF_ENCRYPTION_TYPE_NONE,
+		LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE,
+		LIBPFF_ENCRYPTION_TYPE_HIGH };
+
+	uint32_t keys[ 3 ]            = {
+		0x00000000UL,
+		0x1234fffeUL,
+		0xfedc8764UL };
+
+	libcerror_error_t *error      = NULL;
+	void *memcpy_result           = NULL;
+	size_t data_offset            = 0;
+	ssize_t result                = 0;
+	int encryption_type_index     = 0;
+	int key_index                 = 0;
+	int number_of_changed_bytes   = 0;
+
+	/* Test regular cases
+	 * Encrypting and decrypting must be the identity for all encryption types,
+	 * every byte value on different positions and different keys
+	 */
+	for( data_offset = 0;
+	     data_offset < 4096;
+	     data_offset++ )
+	{
+		expected_data[ data_offset ] = (uint8_t) ( data_offset + ( data_offset >> 8 ) );
+	}
+	for( encryption_type_index = 0;
+	     encryption_type_index < 3;
+	     encryption_type_index++ )
+	{
+		for( key_index = 0;
+		     key_index < 3;
+		     key_index++ )
+		{
+			memcpy_result = memory_copy(
+			                 data,
+			                 expected_data,
+			                 4096 );
+
+			PFF_TEST_ASSERT_IS_NOT_NULL(
+			 "memcpy_result",
+			 memcpy_result );
+
+			result = libpff_encryption_encrypt(
+			          encryption_types[ encryption_type_index ],
+			          keys[ key_index ],
+			          data,
+			          4096,
+			          &error );
+
+			PFF_TEST_ASSERT_EQUAL_SSIZE(
+			 "result",
+			 result,
+			 (ssize_t) 4096 );
+
+			PFF_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+
+			number_of_changed_bytes = 0;
+
+			for( data_offset = 0;
+			     data_offset < 4096;
+			     data_offset++ )
+			{
+				if( data[ data_offset ] != expected_data[ data_offset ] )
+				{
+					number_of_changed_bytes++;
+				}
+			}
+			if( encryption_types[ encryption_type_index ] == LIBPFF_ENCRYPTION_TYPE_NONE )
+			{
+				PFF_TEST_ASSERT_EQUAL_INT(
+				 "number_of_changed_bytes",
+				 number_of_changed_bytes,
+				 0 );
+			}
+			else
+			{
+				PFF_TEST_ASSERT_GREATER_THAN_INT(
+				 "number_of_changed_bytes",
+				 number_of_changed_bytes,
+				 3840 );
+			}
+			result = libpff_encryption_decrypt(
+			          encryption_types[ encryption_type_index ],
+			          keys[ key_index ],
+			          data,
+			          4096,
+			          &error );
+
+			PFF_TEST_ASSERT_EQUAL_SSIZE(
+			 "result",
+			 result,
+			 (ssize_t) 4096 );
+
+			PFF_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+
+			for( data_offset = 0;
+			     data_offset < 4096;
+			     data_offset++ )
+			{
+				if( data[ data_offset ] != expected_data[ data_offset ] )
+				{
+					break;
+				}
+			}
+			PFF_TEST_ASSERT_EQUAL_SIZE(
+			 "data_offset",
+			 data_offset,
+			 (size_t) 4096 );
+		}
+	}
+	/* Decrypting and encrypting data of a file must restore the data
+	 */
+	for( encryption_type_index = 0;
+	     encryption_type_index < 3;
+	     encryption_type_index++ )
+	{
+		memcpy_result = memory_copy(
+		                 data,
+		                 pff_test_encryption_compressible_encrypted_data1,
+		                 2984 );
+
+		PFF_TEST_ASSERT_IS_NOT_NULL(
+		 "memcpy_result",
+		 memcpy_result );
+
+		result = libpff_encryption_decrypt(
+		          encryption_types[ encryption_type_index ],
+		          0x00008008UL,
+		          data,
+		          2984,
+		          &error );
+
+		PFF_TEST_ASSERT_EQUAL_SSIZE(
+		 "result",
+		 result,
+		 (ssize_t) 2984 );
+
+		PFF_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+
+		result = libpff_encryption_encrypt(
+		          encryption_types[ encryption_type_index ],
+		          0x00008008UL,
+		          data,
+		          2984,
+		          &error );
+
+		PFF_TEST_ASSERT_EQUAL_SSIZE(
+		 "result",
+		 result,
+		 (ssize_t) 2984 );
+
+		PFF_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+
+		for( data_offset = 0;
+		     data_offset < 2984;
+		     data_offset++ )
+		{
+			if( data[ data_offset ] != pff_test_encryption_compressible_encrypted_data1[ data_offset ] )
+			{
+				break;
+			}
+		}
+		PFF_TEST_ASSERT_EQUAL_SIZE(
+		 "data_offset",
+		 data_offset,
+		 (size_t) 2984 );
+	}
+	/* Test the first values of the compressible encryption, also see [MS-PST] 5.1
+	 */
+	data[ 0 ] = 0x00;
+	data[ 1 ] = 0x01;
+	data[ 2 ] = 0x02;
+	data[ 3 ] = 0x03;
+
+	result = libpff_encryption_encrypt(
+	          LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE,
+	          0,
+	          data,
+	          4,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_SSIZE(
+	 "result",
+	 result,
+	 (ssize_t) 4 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PFF_TEST_ASSERT_EQUAL_UINT8(
+	 "data[ 0 ]",
+	 data[ 0 ],
+	 0x41 );
+
+	PFF_TEST_ASSERT_EQUAL_UINT8(
+	 "data[ 1 ]",
+	 data[ 1 ],
+	 0x36 );
+
+	PFF_TEST_ASSERT_EQUAL_UINT8(
+	 "data[ 2 ]",
+	 data[ 2 ],
+	 0x13 );
+
+	PFF_TEST_ASSERT_EQUAL_UINT8(
+	 "data[ 3 ]",
+	 data[ 3 ],
+	 0x62 );
+
+	/* Test without data
+	 */
+	result = libpff_encryption_encrypt(
+	          LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE,
+	          0,
+	          data,
+	          0,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_SSIZE(
+	 "result",
+	 result,
+	 (ssize_t) 0 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libpff_encryption_encrypt(
+	          0xff,
+	          0,
+	          data,
+	          2984,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_SSIZE(
+	 "result",
+	 result,
+	 (ssize_t) -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libpff_encryption_encrypt(
+	          LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE,
+	          0,
+	          NULL,
+	          2984,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_SSIZE(
+	 "result",
+	 result,
+	 (ssize_t) -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libpff_encryption_encrypt(
+	          LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE,
+	          0,
+	          data,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_SSIZE(
+	 "result",
+	 result,
+	 (ssize_t) -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBPFF_DLL_IMPORT ) */
 
 /* The main program
@@ -435,6 +753,10 @@ int main(
 	PFF_TEST_RUN(
 	 "libpff_encryption_decrypt",
 	 pff_test_encryption_decrypt );
+
+	PFF_TEST_RUN(
+	 "libpff_encryption_encrypt",
+	 pff_test_encryption_encrypt );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBPFF_DLL_IMPORT ) */
 
