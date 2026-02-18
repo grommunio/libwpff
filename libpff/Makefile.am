@@ -97,6 +97,8 @@ libpff_la_SOURCES = \
 	libpff_types.h \
 	libpff_unused.h \
 	libpff_value_type.c libpff_value_type.h \
+	libpff_write_definitions.h \
+	libpff_write_trailer.c libpff_write_trailer.h \
 	pff_allocation_table.h \
 	pff_array.h \
 	pff_block.h \

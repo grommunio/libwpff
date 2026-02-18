@@ -389,6 +389,10 @@
 				RelativePath="..\..\libpff\libpff_value_type.c"
 				>
 			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_trailer.c"
+				>
+			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
@@ -681,6 +685,14 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_value_type.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_definitions.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_trailer.h"
 				>
 			</File>
 			<File

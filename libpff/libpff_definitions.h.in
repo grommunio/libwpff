@@ -227,6 +227,11 @@ enum LIBPFF_INDEX_TYPES
 	LIBPFF_INDEX_TYPE_DESCRIPTOR					= 0x81
 };
 
+/* The page types
+ * The density list page type, also see [MS-PST] 2.2.2.7.1
+ */
+#define LIBPFF_PAGE_TYPE_DENSITY_LIST					0x86
+
 #define LIBPFF_INDEX_NODE_LEVEL_LEAF					0x00
 
 #define LIBPFF_LOCAL_DESCRIPTOR_NODE_LEVEL_LEAF				0x00

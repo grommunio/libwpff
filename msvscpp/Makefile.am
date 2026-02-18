@@ -70,6 +70,7 @@ MSVSCPP_FILES = \
 	pff_test_tools_output/pff_test_tools_output.vcproj \
 	pff_test_tools_signal/pff_test_tools_signal.vcproj \
 	pff_test_value_type/pff_test_value_type.vcproj \
+	pff_test_write_trailer/pff_test_write_trailer.vcproj \
 	pffexport/pffexport.vcproj \
 	pffinfo/pffinfo.vcproj \
 	pypff/pypff.vcproj \
