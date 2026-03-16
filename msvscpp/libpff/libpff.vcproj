@@ -390,6 +390,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_file_header.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_trailer.c"
 				>
 			</File>
@@ -689,6 +693,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_definitions.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_file_header.h"
 				>
 			</File>
 			<File
