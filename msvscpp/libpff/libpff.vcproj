@@ -390,6 +390,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_allocator.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_file_header.c"
 				>
 			</File>
@@ -693,6 +697,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_value_type.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_allocator.h"
 				>
 			</File>
 			<File

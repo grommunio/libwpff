@@ -99,6 +99,7 @@ check_PROGRAMS = \
 	pff_test_tools_output \
 	pff_test_tools_signal \
 	pff_test_value_type \
+	pff_test_write_allocator \
 	pff_test_write_file_header \
 	pff_test_write_io \
 	pff_test_write_trailer
@@ -834,6 +835,18 @@ pff_test_value_type_SOURCES = \
 	pff_test_value_type.c
 
 pff_test_value_type_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_allocator_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_allocator.c
+
+pff_test_write_allocator_LDADD = \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 

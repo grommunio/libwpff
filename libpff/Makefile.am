@@ -97,6 +97,7 @@ libpff_la_SOURCES = \
 	libpff_types.h \
 	libpff_unused.h \
 	libpff_value_type.c libpff_value_type.h \
+	libpff_write_allocator.c libpff_write_allocator.h \
 	libpff_write_definitions.h \
 	libpff_write_file_header.c libpff_write_file_header.h \
 	libpff_write_io.c libpff_write_io.h \
