@@ -394,6 +394,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_block_index.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_file_header.c"
 				>
 			</File>
@@ -701,6 +705,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_allocator.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_block_index.h"
 				>
 			</File>
 			<File

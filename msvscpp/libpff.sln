@@ -466,6 +466,12 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "pff_test_write_allocator", 
 		{BD3A95FA-A3DE-4B79-A889-A7E5ECA4B69C} = {BD3A95FA-A3DE-4B79-A889-A7E5ECA4B69C}
 	EndProjectSection
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "pff_test_write_block_index", "pff_test_write_block_index\pff_test_write_block_index.vcproj", "{74A5F90A-A8E3-4E22-9796-A2213B4BD1E4}"
+	ProjectSection(ProjectDependencies) = postProject
+		{AF5BD1AB-6303-4227-8257-5E9CCBCA72D6} = {AF5BD1AB-6303-4227-8257-5E9CCBCA72D6}
+		{BD3A95FA-A3DE-4B79-A889-A7E5ECA4B69C} = {BD3A95FA-A3DE-4B79-A889-A7E5ECA4B69C}
+	EndProjectSection
+EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "pff_test_write_file_header", "pff_test_write_file_header\pff_test_write_file_header.vcproj", "{2EF5B99A-5190-4889-AA0E-0114A8A5D7ED}"
 	ProjectSection(ProjectDependencies) = postProject
 		{AF5BD1AB-6303-4227-8257-5E9CCBCA72D6} = {AF5BD1AB-6303-4227-8257-5E9CCBCA72D6}
@@ -860,6 +866,10 @@ Global
 		{AEE6CEF6-5466-42B6-8504-3605DC4F3F44}.Release|Win32.Build.0 = Release|Win32
 		{AEE6CEF6-5466-42B6-8504-3605DC4F3F44}.VSDebug|Win32.ActiveCfg = VSDebug|Win32
 		{AEE6CEF6-5466-42B6-8504-3605DC4F3F44}.VSDebug|Win32.Build.0 = VSDebug|Win32
+		{74A5F90A-A8E3-4E22-9796-A2213B4BD1E4}.Release|Win32.ActiveCfg = Release|Win32
+		{74A5F90A-A8E3-4E22-9796-A2213B4BD1E4}.Release|Win32.Build.0 = Release|Win32
+		{74A5F90A-A8E3-4E22-9796-A2213B4BD1E4}.VSDebug|Win32.ActiveCfg = VSDebug|Win32
+		{74A5F90A-A8E3-4E22-9796-A2213B4BD1E4}.VSDebug|Win32.Build.0 = VSDebug|Win32
 		{2EF5B99A-5190-4889-AA0E-0114A8A5D7ED}.Release|Win32.ActiveCfg = Release|Win32
 		{2EF5B99A-5190-4889-AA0E-0114A8A5D7ED}.Release|Win32.Build.0 = Release|Win32
 		{2EF5B99A-5190-4889-AA0E-0114A8A5D7ED}.VSDebug|Win32.ActiveCfg = VSDebug|Win32
