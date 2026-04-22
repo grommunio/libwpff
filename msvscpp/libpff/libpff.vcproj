@@ -406,6 +406,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_node_index.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_trailer.c"
 				>
 			</File>
@@ -721,6 +725,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_io.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_node_index.h"
 				>
 			</File>
 			<File
