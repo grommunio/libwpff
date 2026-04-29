@@ -104,7 +104,8 @@ check_PROGRAMS = \
 	pff_test_write_file_header \
 	pff_test_write_io \
 	pff_test_write_node_index \
-	pff_test_write_trailer
+	pff_test_write_trailer \
+	pff_test_write_transaction
 
 pff_test_allocation_table_SOURCES = \
 	pff_test_allocation_table.c \
@@ -927,6 +928,18 @@ pff_test_write_trailer_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_transaction_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_transaction.c
+
+pff_test_write_transaction_LDADD = \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 

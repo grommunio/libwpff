@@ -413,6 +413,10 @@
 				RelativePath="..\..\libpff\libpff_write_trailer.c"
 				>
 			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_transaction.c"
+				>
+			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
@@ -733,6 +737,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_trailer.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_transaction.h"
 				>
 			</File>
 			<File

@@ -104,6 +104,7 @@ libpff_la_SOURCES = \
 	libpff_write_io.c libpff_write_io.h \
 	libpff_write_node_index.c libpff_write_node_index.h \
 	libpff_write_trailer.c libpff_write_trailer.h \
+	libpff_write_transaction.c libpff_write_transaction.h \
 	pff_allocation_table.h \
 	pff_array.h \
 	pff_block.h \
