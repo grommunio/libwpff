@@ -101,6 +101,7 @@ libpff_la_SOURCES = \
 	libpff_write_block_index.c libpff_write_block_index.h \
 	libpff_write_definitions.h \
 	libpff_write_file_header.c libpff_write_file_header.h \
+	libpff_write_index_tree.c libpff_write_index_tree.h \
 	libpff_write_io.c libpff_write_io.h \
 	libpff_write_node_index.c libpff_write_node_index.h \
 	libpff_write_trailer.c libpff_write_trailer.h \
