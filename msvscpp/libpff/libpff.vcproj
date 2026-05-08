@@ -390,6 +390,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_allocation_maps.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_allocator.c"
 				>
 			</File>
@@ -716,6 +720,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_allocation_maps.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_allocator.h"
 				>
 			</File>
@@ -761,6 +769,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\pff_block.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\pff_density_list.h"
 				>
 			</File>
 			<File

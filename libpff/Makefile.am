@@ -97,6 +97,7 @@ libpff_la_SOURCES = \
 	libpff_types.h \
 	libpff_unused.h \
 	libpff_value_type.c libpff_value_type.h \
+	libpff_write_allocation_maps.c libpff_write_allocation_maps.h \
 	libpff_write_allocator.c libpff_write_allocator.h \
 	libpff_write_block_index.c libpff_write_block_index.h \
 	libpff_write_definitions.h \
@@ -109,6 +110,7 @@ libpff_la_SOURCES = \
 	pff_allocation_table.h \
 	pff_array.h \
 	pff_block.h \
+	pff_density_list.h \
 	pff_file_header.h \
 	pff_free_map.h \
 	pff_index_node.h \
