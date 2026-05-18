@@ -414,6 +414,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_ndb.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_node_index.c"
 				>
 			</File>
@@ -745,6 +749,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_io.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_ndb.h"
 				>
 			</File>
 			<File
