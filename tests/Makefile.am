@@ -102,6 +102,7 @@ check_PROGRAMS = \
 	pff_test_write_allocation_maps \
 	pff_test_write_allocator \
 	pff_test_write_block_index \
+	pff_test_write_data_tree \
 	pff_test_write_file_header \
 	pff_test_write_index_tree \
 	pff_test_write_io \
@@ -888,6 +889,31 @@ pff_test_write_block_index_SOURCES = \
 	pff_test_write_block_index.c
 
 pff_test_write_block_index_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_data_tree_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_data_tree.c \
+	pff_test_write_offsets_index.c pff_test_write_offsets_index.h \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_data_tree_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 

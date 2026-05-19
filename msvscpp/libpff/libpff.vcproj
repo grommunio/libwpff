@@ -402,6 +402,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_data_tree.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_file_header.c"
 				>
 			</File>
@@ -733,6 +737,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_block_index.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_data_tree.h"
 				>
 			</File>
 			<File
