@@ -79,6 +79,7 @@ MSVSCPP_FILES = \
 	pff_test_write_io/pff_test_write_io.vcproj \
 	pff_test_write_ndb/pff_test_write_ndb.vcproj \
 	pff_test_write_node_index/pff_test_write_node_index.vcproj \
+	pff_test_write_sub_node_tree/pff_test_write_sub_node_tree.vcproj \
 	pff_test_write_trailer/pff_test_write_trailer.vcproj \
 	pff_test_write_transaction/pff_test_write_transaction.vcproj \
 	pffexport/pffexport.vcproj \
