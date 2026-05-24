@@ -1080,6 +1080,17 @@ atconfig: $(top_builddir)/config.status
 
 check-build: $(check_PROGRAMS)
 
+# Runs the pstcheck tests and the library tests with pstcheck and the large
+# folder tests enabled, requires python3
+check-pstcheck: $(check_AUTOTESTS)
+	python3 -m unittest discover -s "$(srcdir)/pstcheck" -p 'test_*.py'
+	@fail=0; \
+	for test_suite in $(check_AUTOTESTS); do \
+		PFF_TEST_PSTCHECK="$(abs_srcdir)/pstcheck/pstcheck.py" PFF_TEST_WRITE_LARGE_FOLDER=1 $(AM_TESTS_ENVIRONMENT) $(SHELL) "./$$test_suite" $(TESTSUITEFLAGS) || fail=1; \
+		echo ""; \
+	done; \
+	exit $$fail
+
 check-local: $(check_AUTOTESTS)
 	@fail=0; \
 	for test_suite in $(check_AUTOTESTS); do \
@@ -1146,6 +1157,9 @@ EXTRA_DIST = \
 	$(check_SCRIPTS) \
 	generate_test_inputs.sh \
 	package.m4 \
+	pstcheck/ndb.py \
+	pstcheck/pstcheck.py \
+	pstcheck/test_ndb.py \
 	test_library.at \
 	test_macros.at \
 	test_manpages.at \
