@@ -1183,8 +1183,10 @@ EXTRA_DIST = \
 	$(check_SCRIPTS) \
 	generate_test_inputs.sh \
 	package.m4 \
+	pstcheck/ltp.py \
 	pstcheck/ndb.py \
 	pstcheck/pstcheck.py \
+	pstcheck/test_ltp.py \
 	pstcheck/test_ndb.py \
 	test_library.at \
 	test_macros.at \
