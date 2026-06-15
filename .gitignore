@@ -198,8 +198,10 @@ stamp-h[1-9]
 /tests/pff_test_write_allocation_maps
 /tests/pff_test_write_allocator
 /tests/pff_test_write_block_index
+/tests/pff_test_write_bth
 /tests/pff_test_write_data_tree
 /tests/pff_test_write_file_header
+/tests/pff_test_write_heap
 /tests/pff_test_write_index_tree
 /tests/pff_test_write_io
 /tests/pff_test_write_ndb
