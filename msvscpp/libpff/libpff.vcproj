@@ -445,6 +445,10 @@
 				RelativePath="..\..\libpff\libpff_write_transaction.c"
 				>
 			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_value.c"
+				>
+			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
@@ -797,6 +801,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_transaction.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_value.h"
 				>
 			</File>
 			<File

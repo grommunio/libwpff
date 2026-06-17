@@ -210,6 +210,7 @@ stamp-h[1-9]
 /tests/pff_test_write_sub_node_tree
 /tests/pff_test_write_trailer
 /tests/pff_test_write_transaction
+/tests/pff_test_write_value
 /tests/test_inputs_*.at
 /tests/test_library
 /tests/test_manpages

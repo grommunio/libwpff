@@ -112,6 +112,7 @@ libpff_la_SOURCES = \
 	libpff_write_sub_node_tree.c libpff_write_sub_node_tree.h \
 	libpff_write_trailer.c libpff_write_trailer.h \
 	libpff_write_transaction.c libpff_write_transaction.h \
+	libpff_write_value.c libpff_write_value.h \
 	pff_allocation_table.h \
 	pff_array.h \
 	pff_block.h \
