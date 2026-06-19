@@ -434,6 +434,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_property_set.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_sub_node_tree.c"
 				>
 			</File>
@@ -789,6 +793,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_node_index.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_property_set.h"
 				>
 			</File>
 			<File

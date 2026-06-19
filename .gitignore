@@ -207,6 +207,7 @@ stamp-h[1-9]
 /tests/pff_test_write_ndb
 /tests/pff_test_write_ndb_file
 /tests/pff_test_write_node_index
+/tests/pff_test_write_property_set
 /tests/pff_test_write_sub_node_tree
 /tests/pff_test_write_trailer
 /tests/pff_test_write_transaction
