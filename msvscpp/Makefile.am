@@ -74,6 +74,7 @@ MSVSCPP_FILES = \
 	pff_test_write_allocator/pff_test_write_allocator.vcproj \
 	pff_test_write_block_index/pff_test_write_block_index.vcproj \
 	pff_test_write_bth/pff_test_write_bth.vcproj \
+	pff_test_write_columns/pff_test_write_columns.vcproj \
 	pff_test_write_data_tree/pff_test_write_data_tree.vcproj \
 	pff_test_write_file_header/pff_test_write_file_header.vcproj \
 	pff_test_write_heap/pff_test_write_heap.vcproj \

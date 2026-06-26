@@ -101,6 +101,7 @@ libpff_la_SOURCES = \
 	libpff_write_allocator.c libpff_write_allocator.h \
 	libpff_write_block_index.c libpff_write_block_index.h \
 	libpff_write_bth.c libpff_write_bth.h \
+	libpff_write_columns.c libpff_write_columns.h \
 	libpff_write_data_tree.c libpff_write_data_tree.h \
 	libpff_write_definitions.h \
 	libpff_write_file_header.c libpff_write_file_header.h \

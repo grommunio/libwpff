@@ -406,6 +406,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_columns.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_data_tree.c"
 				>
 			</File>
@@ -765,6 +769,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_bth.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_columns.h"
 				>
 			</File>
 			<File
