@@ -113,6 +113,7 @@ libpff_la_SOURCES = \
 	libpff_write_property_context.c libpff_write_property_context.h \
 	libpff_write_property_set.c libpff_write_property_set.h \
 	libpff_write_sub_node_tree.c libpff_write_sub_node_tree.h \
+	libpff_write_table_context.c libpff_write_table_context.h \
 	libpff_write_trailer.c libpff_write_trailer.h \
 	libpff_write_transaction.c libpff_write_transaction.h \
 	libpff_write_value.c libpff_write_value.h \

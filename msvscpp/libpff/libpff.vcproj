@@ -450,6 +450,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_table_context.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_trailer.c"
 				>
 			</File>
@@ -817,6 +821,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_sub_node_tree.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_table_context.h"
 				>
 			</File>
 			<File

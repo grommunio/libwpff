@@ -115,6 +115,7 @@ check_PROGRAMS = \
 	pff_test_write_property_context \
 	pff_test_write_property_set \
 	pff_test_write_sub_node_tree \
+	pff_test_write_table_context \
 	pff_test_write_trailer \
 	pff_test_write_transaction \
 	pff_test_write_value
@@ -1180,6 +1181,33 @@ pff_test_write_sub_node_tree_LDADD = \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 
+pff_test_write_table_context_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_table_context.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_table_context_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
 pff_test_write_trailer_SOURCES = \
 	pff_test_functions.c pff_test_functions.h \
 	pff_test_libbfio.h \
@@ -1315,7 +1343,16 @@ test_tools: \
 
 EXTRA_DIST = \
 	$(check_SCRIPTS) \
+	data/write_contents_table.1 \
 	data/write_property_context.1 \
+	data/write_receive_folder_table.1 \
+	data/write_table_context.1 \
+	data/write_table_template.1 \
+	data/write_table_template.2 \
+	data/write_table_template.3 \
+	data/write_table_template.4 \
+	data/write_table_template.5 \
+	data/write_table_template.6 \
 	generate_test_inputs.sh \
 	package.m4 \
 	pstcheck/ltp.py \

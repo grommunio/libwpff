@@ -86,6 +86,7 @@ MSVSCPP_FILES = \
 	pff_test_write_property_context/pff_test_write_property_context.vcproj \
 	pff_test_write_property_set/pff_test_write_property_set.vcproj \
 	pff_test_write_sub_node_tree/pff_test_write_sub_node_tree.vcproj \
+	pff_test_write_table_context/pff_test_write_table_context.vcproj \
 	pff_test_write_trailer/pff_test_write_trailer.vcproj \
 	pff_test_write_transaction/pff_test_write_transaction.vcproj \
 	pff_test_write_value/pff_test_write_value.vcproj \
