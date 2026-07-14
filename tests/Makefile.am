@@ -109,6 +109,7 @@ check_PROGRAMS = \
 	pff_test_write_heap \
 	pff_test_write_index_tree \
 	pff_test_write_io \
+	pff_test_write_name_to_id_map \
 	pff_test_write_ndb \
 	pff_test_write_ndb_file \
 	pff_test_write_node_index \
@@ -1045,6 +1046,30 @@ pff_test_write_io_LDADD = \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 
+pff_test_write_name_to_id_map_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_name_to_id_map.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_name_to_id_map_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
 pff_test_write_ndb_SOURCES = \
 	pff_test_libbfio.h \
 	pff_test_libcerror.h \
@@ -1344,6 +1369,7 @@ test_tools: \
 EXTRA_DIST = \
 	$(check_SCRIPTS) \
 	data/write_contents_table.1 \
+	data/write_name_to_id_map.1 \
 	data/write_property_context.1 \
 	data/write_receive_folder_table.1 \
 	data/write_table_context.1 \

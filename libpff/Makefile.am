@@ -108,6 +108,7 @@ libpff_la_SOURCES = \
 	libpff_write_heap.c libpff_write_heap.h \
 	libpff_write_index_tree.c libpff_write_index_tree.h \
 	libpff_write_io.c libpff_write_io.h \
+	libpff_write_name_to_id_map.c libpff_write_name_to_id_map.h \
 	libpff_write_ndb.c libpff_write_ndb.h \
 	libpff_write_node_index.c libpff_write_node_index.h \
 	libpff_write_property_context.c libpff_write_property_context.h \

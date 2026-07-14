@@ -430,6 +430,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_name_to_id_map.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_ndb.c"
 				>
 			</File>
@@ -801,6 +805,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_io.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_name_to_id_map.h"
 				>
 			</File>
 			<File

@@ -205,6 +205,7 @@ stamp-h[1-9]
 /tests/pff_test_write_heap
 /tests/pff_test_write_index_tree
 /tests/pff_test_write_io
+/tests/pff_test_write_name_to_id_map
 /tests/pff_test_write_ndb
 /tests/pff_test_write_ndb_file
 /tests/pff_test_write_node_index
