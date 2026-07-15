@@ -1381,10 +1381,13 @@ EXTRA_DIST = \
 	data/write_table_template.6 \
 	generate_test_inputs.sh \
 	package.m4 \
+	pstcheck/README.md \
 	pstcheck/ltp.py \
+	pstcheck/msg.py \
 	pstcheck/ndb.py \
 	pstcheck/pstcheck.py \
 	pstcheck/test_ltp.py \
+	pstcheck/test_msg.py \
 	pstcheck/test_ndb.py \
 	test_library.at \
 	test_macros.at \
