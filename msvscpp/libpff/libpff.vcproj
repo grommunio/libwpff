@@ -418,6 +418,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_folder_builder.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_heap.c"
 				>
 			</File>
@@ -793,6 +797,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_file_header.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_folder_builder.h"
 				>
 			</File>
 			<File

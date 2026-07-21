@@ -105,6 +105,7 @@ libpff_la_SOURCES = \
 	libpff_write_data_tree.c libpff_write_data_tree.h \
 	libpff_write_definitions.h \
 	libpff_write_file_header.c libpff_write_file_header.h \
+	libpff_write_folder_builder.c libpff_write_folder_builder.h \
 	libpff_write_heap.c libpff_write_heap.h \
 	libpff_write_index_tree.c libpff_write_index_tree.h \
 	libpff_write_io.c libpff_write_io.h \
