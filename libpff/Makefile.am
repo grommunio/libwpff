@@ -114,6 +114,7 @@ libpff_la_SOURCES = \
 	libpff_write_node_index.c libpff_write_node_index.h \
 	libpff_write_property_context.c libpff_write_property_context.h \
 	libpff_write_property_set.c libpff_write_property_set.h \
+	libpff_write_store_builder.c libpff_write_store_builder.h \
 	libpff_write_sub_node_tree.c libpff_write_sub_node_tree.h \
 	libpff_write_table_context.c libpff_write_table_context.h \
 	libpff_write_trailer.c libpff_write_trailer.h \
