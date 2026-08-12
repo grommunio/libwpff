@@ -442,6 +442,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_message_builder.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_name_to_id_map.c"
 				>
 			</File>
@@ -788,6 +792,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_attachment_builder.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_block_index.h"
 				>
 			</File>
@@ -833,6 +841,10 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_io.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_message_builder.h"
 				>
 			</File>
 			<File
