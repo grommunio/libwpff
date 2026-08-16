@@ -99,7 +99,7 @@ libpff_la_SOURCES = \
 	libpff_value_type.c libpff_value_type.h \
 	libpff_write_allocation_maps.c libpff_write_allocation_maps.h \
 	libpff_write_allocator.c libpff_write_allocator.h \
-	libpff_write_attachment_builder.h \
+	libpff_write_attachment_builder.c libpff_write_attachment_builder.h \
 	libpff_write_block_index.c libpff_write_block_index.h \
 	libpff_write_bth.c libpff_write_bth.h \
 	libpff_write_columns.c libpff_write_columns.h \

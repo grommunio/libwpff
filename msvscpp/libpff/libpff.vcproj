@@ -398,6 +398,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_attachment_builder.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_block_index.c"
 				>
 			</File>
