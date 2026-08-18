@@ -37,6 +37,7 @@
 #include "libpff_libfdata.h"
 #include "libpff_offsets_index.h"
 #include "libpff_types.h"
+#include "libpff_write_handle.h"
 
 #if defined( _MSC_VER ) || defined( __BORLANDC__ ) || defined( __MINGW32__ )
 
@@ -118,6 +119,11 @@ struct libpff_internal_file
 	/* The content type
 	 */
 	int content_type;
+
+	/* The write handle
+	 * Which is only set if the file was opened for writing
+	 */
+	libpff_write_handle_t *write_handle;
 };
 
 LIBPFF_EXTERN \

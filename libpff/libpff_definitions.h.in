@@ -53,14 +53,12 @@
 enum LIBPFF_ACCESS_FLAGS
 {
 	LIBPFF_ACCESS_FLAG_READ						= 0x01,
-/* Reserved: not supported yet */
 	LIBPFF_ACCESS_FLAG_WRITE					= 0x02
 };
 
 /* The file access macros
  */
 #define LIBPFF_OPEN_READ						( LIBPFF_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
 #define LIBPFF_OPEN_WRITE						( LIBPFF_ACCESS_FLAG_WRITE )
 /* Reserved: not supported yet */
 #define LIBPFF_OPEN_READ_WRITE						( LIBPFF_ACCESS_FLAG_READ | LIBPFF_ACCESS_FLAG_WRITE )
@@ -213,6 +211,20 @@ enum LIBPFF_WRITE_ITEM_TYPES
 	LIBPFF_WRITE_ITEM_TYPE_ATTACHMENT				= 6,
 	LIBPFF_WRITE_ITEM_TYPE_RECIPIENT				= 7
 };
+
+/* The predefined folders of a newly created file
+ */
+enum LIBPFF_WRITE_FOLDER_TYPES
+{
+	LIBPFF_WRITE_FOLDER_TYPE_ROOT					= 1,
+	LIBPFF_WRITE_FOLDER_TYPE_IPM_SUBTREE				= 2,
+	LIBPFF_WRITE_FOLDER_TYPE_SEARCH_ROOT				= 3,
+	LIBPFF_WRITE_FOLDER_TYPE_DELETED_ITEMS				= 4
+};
+
+/* The size of an entry identifier
+ */
+#define LIBPFF_ENTRY_IDENTIFIER_SIZE					24
 
 #endif /* !defined( HAVE_LOCAL_LIBPFF ) */
 

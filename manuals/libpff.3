@@ -1,4 +1,4 @@
-.Dd June 25, 2026
+.Dd November 15, 2026
 .Dt LIBPFF 3
 .Os
 .Sh NAME
@@ -17,6 +17,12 @@ Support functions
 .nf
 .Ft int
 .Fo libpff_get_access_flags_read
+.Fa "void"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_get_access_flags_write
 .Fa "void"
 .Fc
 .fi
@@ -319,6 +325,127 @@ File functions
 .Fa "libpff_file_t *file"
 .Fa "int recovered_item_index"
 .Fa "libpff_item_t **recovered_item"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_set_encryption_type
+.Fa "libpff_file_t *file"
+.Fa "uint8_t encryption_type"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_set_record_key
+.Fa "libpff_file_t *file"
+.Fa "const uint8_t *record_key"
+.Fa "size_t record_key_size"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_get_record_key
+.Fa "libpff_file_t *file"
+.Fa "uint8_t *record_key"
+.Fa "size_t record_key_size"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_get_write_message_store
+.Fa "libpff_file_t *file"
+.Fa "libpff_write_item_t **message_store"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_get_write_folder
+.Fa "libpff_file_t *file"
+.Fa "int folder_type"
+.Fa "libpff_write_item_t **folder"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_get_write_folder_by_identifier
+.Fa "libpff_file_t *file"
+.Fa "uint32_t identifier"
+.Fa "libpff_write_item_t **folder"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_add_named_property_by_number
+.Fa "libpff_file_t *file"
+.Fa "const uint8_t *guid_data"
+.Fa "size_t guid_data_size"
+.Fa "uint32_t number"
+.Fa "uint32_t *entry_type"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_add_named_property_by_utf8_name
+.Fa "libpff_file_t *file"
+.Fa "const uint8_t *guid_data"
+.Fa "size_t guid_data_size"
+.Fa "const uint8_t *utf8_string"
+.Fa "size_t utf8_string_length"
+.Fa "uint32_t *entry_type"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_add_named_property_by_utf16_name
+.Fa "libpff_file_t *file"
+.Fa "const uint8_t *guid_data"
+.Fa "size_t guid_data_size"
+.Fa "const uint16_t *utf16_string"
+.Fa "size_t utf16_string_length"
+.Fa "uint32_t *entry_type"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_set_receive_folder
+.Fa "libpff_file_t *file"
+.Fa "const uint8_t *utf8_message_class"
+.Fa "size_t utf8_message_class_length"
+.Fa "libpff_write_item_t *folder"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_get_write_size
+.Fa "libpff_file_t *file"
+.Fa "size64_t *size"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_get_write_memory_usage
+.Fa "libpff_file_t *file"
+.Fa "size64_t *index_memory_usage"
+.Fa "size64_t *table_memory_usage"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_file_write_finalize
+.Fa "libpff_file_t *file"
 .Fa "libpff_error_t **error"
 .Fc
 .fi
@@ -1224,10 +1351,332 @@ Available when compiled with libbfio support:
 .Fa "libpff_error_t **error"
 .Fc
 .fi
+.Pp
+Write item functions
+.nf
+.Ft int
+.Fo libpff_write_item_free
+.Fa "libpff_write_item_t **write_item"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_get_type
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint8_t *item_type"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_get_identifier
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint32_t *identifier"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_get_entry_identifier
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint8_t *entry_identifier"
+.Fa "size_t entry_identifier_size"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_set_entry_value
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint32_t entry_type"
+.Fa "uint32_t value_type"
+.Fa "const uint8_t *value_data"
+.Fa "size_t value_data_size"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_set_entry_value_utf8_string
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint32_t entry_type"
+.Fa "const uint8_t *utf8_string"
+.Fa "size_t utf8_string_length"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_set_entry_value_utf16_string
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint32_t entry_type"
+.Fa "const uint16_t *utf16_string"
+.Fa "size_t utf16_string_length"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_set_entry_multi_value
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint32_t entry_type"
+.Fa "uint32_t value_type"
+.Fa "const uint8_t * const *values_data"
+.Fa "const size_t *values_data_sizes"
+.Fa "int number_of_values"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_open_entry_value_stream
+.Fa "libpff_write_item_t *write_item"
+.Fa "uint32_t entry_type"
+.Fa "uint32_t value_type"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft ssize_t
+.Fo libpff_write_item_write_entry_value_buffer
+.Fa "libpff_write_item_t *write_item"
+.Fa "const uint8_t *buffer"
+.Fa "size_t buffer_size"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_close_entry_value_stream
+.Fa "libpff_write_item_t *write_item"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_item_commit
+.Fa "libpff_write_item_t *write_item"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.Pp
+Write folder functions
+.nf
+.Ft int
+.Fo libpff_write_folder_add_sub_folder
+.Fa "libpff_write_item_t *folder"
+.Fa "libpff_write_item_t **sub_folder"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_folder_can_add_message
+.Fa "libpff_write_item_t *folder"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_folder_add_message
+.Fa "libpff_write_item_t *folder"
+.Fa "libpff_write_item_t **message"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_folder_seal_contents
+.Fa "libpff_write_item_t *folder"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.Pp
+Write message functions
+.nf
+.Ft int
+.Fo libpff_write_message_set_associated
+.Fa "libpff_write_item_t *message"
+.Fa "uint8_t is_associated"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_message_add_recipient
+.Fa "libpff_write_item_t *message"
+.Fa "libpff_write_item_t **recipient"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.nf
+.Ft int
+.Fo libpff_write_message_add_attachment
+.Fa "libpff_write_item_t *message"
+.Fa "libpff_write_item_t **attachment"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
+.Pp
+Write attachment functions
+.nf
+.Ft int
+.Fo libpff_write_attachment_add_embedded_message
+.Fa "libpff_write_item_t *attachment"
+.Fa "libpff_write_item_t **message"
+.Fa "libpff_error_t **error"
+.Fc
+.fi
 .Sh DESCRIPTION
 The
 .Fn libpff_get_version
 function is used to retrieve the library version.
+.Pp
+A file that is opened with
+.Fn libpff_file_open
+and the access flags
+.Ar LIBPFF_OPEN_WRITE ,
+which are returned by
+.Fn libpff_get_access_flags_write ,
+is created as a new Unicode (64-bit) Personal Storage Table (PST) file.
+An existing file is overwritten; changing an existing file is not supported.
+The functions that read a file cannot be used on a file opened for writing.
+A file IO handle that the caller has opened and passes to
+.Fn libpff_file_open_file_io_handle
+must be opened for writing and refer to an empty file.
+The functions of a file opened for writing and of its write items must not \
+be called from more than one thread at the same time.
+.Pp
+The file is created with a message store, a root folder, the top of \
+the personal folders (IPM subtree), a search root folder and a folder for \
+deleted items, which have the display names Outlook gives them.
+Like a file created by Outlook it also contains a search folder named
+.Dq "SPAM Search Folder 2" ,
+which is not available as a write item.
+The contents of the file are added with write items
+.Vt ( libpff_write_item_t ) :
+the message store and the predefined folders are retrieved with
+.Fn libpff_file_get_write_message_store
+and
+.Fn libpff_file_get_write_folder ,
+sub folders, messages, recipients, attachments and embedded messages are \
+added to their parent write item.
+.Pp
+The values of a write item are set with
+.Fn libpff_write_item_set_entry_value
+in the format that is returned by
+.Fn libpff_record_entry_get_data .
+Large values of messages and attachments can be written in parts with \
+the entry value stream functions.
+The entry type of a named property is retrieved with one of the \
+add named property functions before it is used; the names of the property \
+set PS_INTERNET_HEADERS are stored in lower case, as Outlook does.
+A file can have 32767 named properties, 35 of which every file has, and \
+a name at most 2048 characters.
+The display name and the container class of a folder are limited to \
+1023 characters.
+.Pp
+A Unicode PST file stores Unicode strings only: an extended ASCII string \
+(value type 0x001e or 0x101e) is stored as Unicode string, converted with \
+the codepage that was set with
+.Fn libpff_file_set_ascii_codepage ,
+and cannot be written in parts.
+A value that is a column of the contents table, the recipient table or \
+the attachment table must have the value type of the column and at most \
+262144 bytes of data, other values of a folder, the message store or \
+a recipient at most 1048576 bytes and those of a message or an attachment \
+less than 4 GiB.
+The functions that read a file, and with them pffexport and pypff, cannot \
+read a value of more than 128 MiB.
+The value types 0x0000, 0x0001, 0x000a, 0x00fb, 0x00fd and 0x00fe cannot \
+be stored.
+The creation time (entry type 0x3007) of a message must be a filetime.
+Every value of a recipient is a column of the recipient table of its \
+message: the values of an entry type must have the same value type in all \
+the recipients of a message.
+The comment of
+.Fn libpff_write_item_set_entry_value
+in
+.In libpff.h
+lists the columns and the values the library maintains itself, for which \
+the function returns 0.
+.Pp
+The encryption type and the record key of the message store can be set \
+until the first write item is retrieved or named property is added.
+A record key that was not set is generated from random data of \
+the operating system.
+.Pp
+A message, recipient or attachment becomes part of the file with
+.Fn libpff_write_item_commit .
+If it is freed with
+.Fn libpff_write_item_free
+before that, it is discarded.
+Nothing of the data of a discarded item or of a value that was replaced \
+remains in the file and the file space is used again.
+The file however is not truncated and does not become smaller than \
+the largest size it had.
+.Fn libpff_write_folder_can_add_message
+tells if the format limits of a folder allow another message.
+A folder can have more than 65535 messages, which Outlook lists and opens; \
+the Inbox Repair Tool (scanpst) however reports the contents table \
+of such a folder as damaged and builds it again, whichever program has \
+written it.
+The same applies to a folder with more than 65535 sub folders and to \
+a message with more than 65535 recipients or attachments.
+The attachments, the larger values, the recipient table and the attachment \
+table of a message are stored as its sub nodes, of which a message can \
+have 173400.
+.Pp
+The library adds what every message, recipient and attachment must have: \
+a message without message class (entry type 0x001a) gets IPM.Note, \
+one without creation time (0x3007) or last modification time (0x3008) \
+the time the file was created and one without search key (0x300b) \
+a random one.
+A recipient without recipient type (0x0c15) gets 1 (To) and one without \
+display name (0x3001) an empty one.
+An attachment without attachment method (0x3705) gets that of its data and \
+one without rendering position (0x370b) 0xffffffff.
+Two files with the same content are only identical if the record key and \
+these values of the messages were set.
+The display to, cc and bcc values (0x0e04, 0x0e03 and 0x0e02) of a message \
+are the display names of its recipients of which the 2 least significant \
+bits of the recipient type are 1, 2 and 3; the other bits are flags.
+.Pp
+The contents table of a folder with messages has the columns of the contents \
+table of a folder that Outlook has shown, so that Outlook does not have to \
+write the table again when the folder is opened for the first time.
+The library adds the body prefix (entry type 0x6619) to a message with \
+a Unicode string body: its first 255 characters, as Outlook does.
+It stores the subject (entry type 0x0037) the way Outlook does: preceded by \
+the character U+0001 and a character with the length of the subject prefix \
+plus one.
+A subject that already has this form is stored as it is; otherwise \
+the prefix is the subject prefix (entry type 0x003d) that was set, or what \
+has the form of a prefix, such as
+.Dq "RE: " .
+The conversation identifier (entry type 0x3013) of the row of a message in \
+the contents table is calculated from the conversation topic, \
+the conversation index and the conversation index tracking value of \
+the message, as Outlook does; a value that is set is not stored.
+.Pp
+The file is only valid after
+.Fn libpff_file_write_finalize
+has returned successfully.
+Afterwards the write items can only be freed: the identifiers and entry \
+identifiers of folders and messages that are needed must be retrieved \
+before the file is finalized.
+A file that is closed without being finalized, or of which a write failed, \
+has no file signature;
+.Fn libpff_file_close
+returns \-1 for such a file.
+After an input/output error all write functions return \-1.
+After
+.Fn libpff_file_signal_abort
+the functions that write return \-1 as well and
+.Fn libpff_file_close
+returns 0; an abort that is signalled while the file is being finalized \
+can come too late, in which case the file is finalized.
 .Sh RETURN VALUES
 Most of the functions return NULL or \-1 on error, dependent on the return \
 type.

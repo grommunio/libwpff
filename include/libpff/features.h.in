@@ -36,6 +36,10 @@
 #define LIBPFF_HAVE_BFIO			1
 #endif
 
+/* The libpff write support feature
+ */
+#define LIBPFF_HAVE_WRITE_SUPPORT		1
+
 #if !defined( LIBPFF_DEPRECATED )
 #if defined( __GNUC__ ) && __GNUC__ >= 3
 #define LIBPFF_DEPRECATED	__attribute__ ((__deprecated__))

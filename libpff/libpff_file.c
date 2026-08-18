@@ -46,6 +46,9 @@
 #include "libpff_offsets_index.h"
 #include "libpff_recover.h"
 #include "libpff_types.h"
+#include "libpff_write_definitions.h"
+#include "libpff_write_file.h"
+#include "libpff_write_handle.h"
 
 /* Creates a file
  * Make sure the value file is referencing, is set to NULL
@@ -198,6 +201,10 @@ int libpff_file_free(
 }
 
 /* Signals the file to abort its current activity
+ * A file opened for writing reads the abort value of the IO handle:
+ * the functions that write fail from then on, unless the file was finalized
+ * The abort value is reset when the file is closed, an abort that is
+ * signalled while the file is closed applies to the file that is opened next
  * Returns 1 if successful or -1 on error
  */
 int libpff_file_signal_abort(
@@ -231,6 +238,9 @@ int libpff_file_signal_abort(
 
 		return( -1 );
 	}
+	/* A file opened for writing reads the value of the IO handle, which exists
+	 * as long as the file: nothing that is freed when the file is closed is used
+	 */
 	internal_file->io_handle->abort = 1;
 
 	return( 1 );
@@ -531,13 +541,14 @@ int libpff_file_open_file_io_handle(
 
 		return( -1 );
 	}
-	if( ( access_flags & LIBPFF_ACCESS_FLAG_WRITE ) != 0 )
+	if( ( ( access_flags & LIBPFF_ACCESS_FLAG_READ ) != 0 )
+	 && ( ( access_flags & LIBPFF_ACCESS_FLAG_WRITE ) != 0 ) )
 	{
 		libcerror_error_set(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: write access currently not supported.",
+		 "%s: read and write access currently not supported.",
 		 function );
 
 		return( -1 );
@@ -545,6 +556,13 @@ int libpff_file_open_file_io_handle(
 	if( ( access_flags & LIBPFF_ACCESS_FLAG_READ ) != 0 )
 	{
 		bfio_access_flags = LIBBFIO_ACCESS_FLAG_READ;
+	}
+	else
+	{
+		/* A file opened for writing is created,
+		 * an existing file is truncated
+		 */
+		bfio_access_flags = LIBBFIO_OPEN_WRITE_TRUNCATE;
 	}
 	file_io_handle_is_open = libbfio_handle_is_open(
 	                          file_io_handle,
@@ -579,10 +597,27 @@ int libpff_file_open_file_io_handle(
 		}
 		internal_file->file_io_handle_opened_in_library = 1;
 	}
-	if( libpff_internal_file_open_read(
-	     internal_file,
-	     file_io_handle,
-	     error ) != 1 )
+	if( ( access_flags & LIBPFF_ACCESS_FLAG_WRITE ) != 0 )
+	{
+		if( libpff_internal_file_open_write(
+		     internal_file,
+		     file_io_handle,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_IO,
+			 LIBCERROR_IO_ERROR_OPEN_FAILED,
+			 "%s: unable to open file handle for writing.",
+			 function );
+
+			goto on_error;
+		}
+	}
+	else if( libpff_internal_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          error ) != 1 )
 	{
 		libcerror_error_set(
 		 error,
@@ -621,6 +656,7 @@ int libpff_file_close(
 {
 	libpff_internal_file_t *internal_file = NULL;
 	static char *function                 = "libpff_file_close";
+	int is_write_mode                     = 0;
 	int result                            = 0;
 
 	if( file == NULL )
@@ -646,6 +682,26 @@ int libpff_file_close(
 		 function );
 
 		return( -1 );
+	}
+	if( internal_file->write_handle != NULL )
+	{
+		/* A file opened for writing that was neither finalized nor aborted
+		 * is not a valid file, the write handle is freed in every case
+		 */
+		if( libpff_internal_file_close_write(
+		     internal_file,
+		     error ) != 0 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_IO,
+			 LIBCERROR_IO_ERROR_CLOSE_FAILED,
+			 "%s: unable to close write handle.",
+			 function );
+
+			result = -1;
+		}
+		is_write_mode = 1;
 	}
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )
@@ -704,6 +760,27 @@ int libpff_file_close(
 	}
 	internal_file->file_io_handle = NULL;
 
+	if( is_write_mode != 0 )
+	{
+		/* Nothing was read from a file opened for writing
+		 * An abort that was signalled and the ASCII codepage that was set
+		 * do not apply to the next use of the file
+		 */
+		if( libpff_io_handle_clear(
+		     internal_file->io_handle,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+			 "%s: unable to clear IO handle.",
+			 function );
+
+			result = -1;
+		}
+		return( result );
+	}
 	if( libpff_io_handle_clear(
 	     internal_file->io_handle,
 	     error ) != 1 )
@@ -1396,6 +1473,17 @@ int libpff_file_is_corrupted(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -1440,6 +1528,17 @@ int libpff_file_recover_items(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -1555,6 +1654,17 @@ int libpff_file_get_size(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -1610,6 +1720,17 @@ int libpff_file_get_content_type(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_header == NULL )
 	{
 		libcerror_error_set(
@@ -1665,6 +1786,17 @@ int libpff_file_get_type(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -1720,6 +1852,17 @@ int libpff_file_get_encryption_type(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -1803,6 +1946,9 @@ int libpff_file_get_ascii_codepage(
 }
 
 /* Sets the ASCII codepage
+ * For a file opened for writing this is the codepage of the extended
+ * ASCII strings (0x001e, 0x101e) that are set, which are stored as
+ * Unicode strings
  * Returns 1 if successful or -1 on error
  */
 int libpff_file_set_ascii_codepage(
@@ -1905,6 +2051,17 @@ int libpff_file_get_number_of_unallocated_blocks(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->read_allocation_tables == 0 )
 	{
 		if( libpff_internal_file_read_allocation_tables(
@@ -2005,6 +2162,17 @@ int libpff_file_get_unallocated_block(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( unallocated_block_type == LIBPFF_UNALLOCATED_BLOCK_TYPE_DATA )
 	{
 		unallocated_block_list = internal_file->unallocated_data_block_list;
@@ -2085,6 +2253,17 @@ int libpff_file_get_root_item(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2179,6 +2358,17 @@ int libpff_file_get_message_store(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2283,6 +2473,17 @@ int libpff_file_get_name_to_id_map(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2385,6 +2586,17 @@ int libpff_file_get_root_folder(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2473,6 +2685,17 @@ int libpff_file_get_item_by_identifier(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2587,6 +2810,17 @@ int libpff_file_get_number_of_orphan_items(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2641,6 +2875,17 @@ int libpff_file_get_orphan_item_by_index(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2727,6 +2972,17 @@ int libpff_file_get_number_of_recovered_items(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -2781,6 +3037,17 @@ int libpff_file_get_recovered_item_by_index(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(

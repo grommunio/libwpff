@@ -60,6 +60,17 @@ int libpff_file_get_orphan_item(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(
@@ -148,6 +159,17 @@ int libpff_file_get_recovered_item(
 	}
 	internal_file = (libpff_internal_file_t *) file;
 
+	if( internal_file->write_handle != NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
+		 "%s: invalid file - not supported in write mode.",
+		 function );
+
+		return( -1 );
+	}
 	if( internal_file->file_io_handle == NULL )
 	{
 		libcerror_error_set(

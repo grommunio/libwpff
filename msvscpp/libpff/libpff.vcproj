@@ -398,6 +398,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_attachment.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_attachment_builder.c"
 				>
 			</File>
@@ -422,7 +426,15 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_file.c"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_file_header.c"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_folder.c"
 				>
 			</File>
 			<File
@@ -443,6 +455,14 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_io.c"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_item.c"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_message.c"
 				>
 			</File>
 			<File
@@ -796,6 +816,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_attachment.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_attachment_builder.h"
 				>
 			</File>
@@ -824,7 +848,15 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\libpff\libpff_write_file.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\libpff\libpff_write_file_header.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_folder.h"
 				>
 			</File>
 			<File
@@ -845,6 +877,14 @@
 			</File>
 			<File
 				RelativePath="..\..\libpff\libpff_write_io.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_item.h"
+				>
+			</File>
+			<File
+				RelativePath="..\..\libpff\libpff_write_message.h"
 				>
 			</File>
 			<File
