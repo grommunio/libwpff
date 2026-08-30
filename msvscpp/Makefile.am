@@ -77,6 +77,7 @@ MSVSCPP_FILES = \
 	pff_test_write_bth/pff_test_write_bth.vcproj \
 	pff_test_write_columns/pff_test_write_columns.vcproj \
 	pff_test_write_data_tree/pff_test_write_data_tree.vcproj \
+	pff_test_write_file/pff_test_write_file.vcproj \
 	pff_test_write_file_header/pff_test_write_file_header.vcproj \
 	pff_test_write_heap/pff_test_write_heap.vcproj \
 	pff_test_write_index_tree/pff_test_write_index_tree.vcproj \

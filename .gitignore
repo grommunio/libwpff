@@ -202,6 +202,7 @@ stamp-h[1-9]
 /tests/pff_test_write_bth
 /tests/pff_test_write_columns
 /tests/pff_test_write_data_tree
+/tests/pff_test_write_file
 /tests/pff_test_write_file_header
 /tests/pff_test_write_heap
 /tests/pff_test_write_index_tree

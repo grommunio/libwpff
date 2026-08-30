@@ -106,6 +106,7 @@ check_PROGRAMS = \
 	pff_test_write_bth \
 	pff_test_write_columns \
 	pff_test_write_data_tree \
+	pff_test_write_file \
 	pff_test_write_file_header \
 	pff_test_write_heap \
 	pff_test_write_index_tree \
@@ -978,6 +979,29 @@ pff_test_write_data_tree_SOURCES = \
 	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
 
 pff_test_write_data_tree_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_file_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_file.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_file_LDADD = \
 	@LIBBFIO_LIBADD@ \
 	@LIBCPATH_LIBADD@ \
 	@LIBCFILE_LIBADD@ \
