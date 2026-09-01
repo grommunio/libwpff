@@ -82,6 +82,7 @@ MSVSCPP_FILES = \
 	pff_test_write_heap/pff_test_write_heap.vcproj \
 	pff_test_write_index_tree/pff_test_write_index_tree.vcproj \
 	pff_test_write_io/pff_test_write_io.vcproj \
+	pff_test_write_message/pff_test_write_message.vcproj \
 	pff_test_write_name_to_id_map/pff_test_write_name_to_id_map.vcproj \
 	pff_test_write_ndb/pff_test_write_ndb.vcproj \
 	pff_test_write_ndb_file/pff_test_write_ndb_file.vcproj \
