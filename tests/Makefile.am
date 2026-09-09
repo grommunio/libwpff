@@ -119,6 +119,7 @@ check_PROGRAMS = \
 	pff_test_write_node_index \
 	pff_test_write_property_context \
 	pff_test_write_property_set \
+	pff_test_write_read \
 	pff_test_write_sub_node_tree \
 	pff_test_write_table_context \
 	pff_test_write_trailer \
@@ -1271,6 +1272,18 @@ pff_test_write_property_set_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_read_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_read.c
+
+pff_test_write_read_LDADD = \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 
