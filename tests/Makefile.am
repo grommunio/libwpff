@@ -124,7 +124,8 @@ check_PROGRAMS = \
 	pff_test_write_table_context \
 	pff_test_write_trailer \
 	pff_test_write_transaction \
-	pff_test_write_value
+	pff_test_write_value \
+	pff_test_write_variants
 
 pff_test_allocation_table_SOURCES = \
 	pff_test_allocation_table.c \
@@ -1381,6 +1382,18 @@ pff_test_write_value_SOURCES = \
 	pff_test_write_value.c
 
 pff_test_write_value_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_variants_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_variants.c
+
+pff_test_write_variants_LDADD = \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 

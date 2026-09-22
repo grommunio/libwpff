@@ -96,6 +96,7 @@ MSVSCPP_FILES = \
 	pff_test_write_trailer/pff_test_write_trailer.vcproj \
 	pff_test_write_transaction/pff_test_write_transaction.vcproj \
 	pff_test_write_value/pff_test_write_value.vcproj \
+	pff_test_write_variants/pff_test_write_variants.vcproj \
 	pffexport/pffexport.vcproj \
 	pffinfo/pffinfo.vcproj \
 	pypff/pypff.vcproj \
