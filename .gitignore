@@ -216,6 +216,7 @@ stamp-h[1-9]
 /tests/pff_test_write_property_context
 /tests/pff_test_write_property_set
 /tests/pff_test_write_read
+/tests/pff_test_write_stress
 /tests/pff_test_write_sub_node_tree
 /tests/pff_test_write_table_context
 /tests/pff_test_write_trailer
