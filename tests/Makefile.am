@@ -1434,6 +1434,10 @@ atconfig: $(top_builddir)/config.status
 
 check-build: $(check_PROGRAMS)
 
+# Not part of the check target, since it compiles all the test sources again
+check-dll-import: test_dll_import.sh
+	@CC="$(CC)" NM="$(NM)" CPPFLAGS="$(DEFS) $(DEFAULT_INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS)" $(SHELL) $(srcdir)/test_dll_import.sh "$(srcdir)" . || test $$? -eq 77
+
 # Runs the pstcheck tests and the library tests with pstcheck and the large
 # folder tests enabled, requires python3
 check-pstcheck: $(check_AUTOTESTS)
@@ -1530,6 +1534,7 @@ EXTRA_DIST = \
 	pstcheck/test_ltp.py \
 	pstcheck/test_msg.py \
 	pstcheck/test_ndb.py \
+	test_dll_import.sh \
 	test_library.at \
 	test_macros.at \
 	test_manpages.at \
