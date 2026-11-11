@@ -21,4 +21,6 @@ This code is derived from information and software contributed by:
 * Björn Ganster, X-Ways Software Technology,
   for providing the Windows extended filename patches, file exists
   speed improvement, alpha testing and bug hunting
+* grommunio GmbH (https://grommunio.com/) for the support for creating
+  PST files (write support)
 

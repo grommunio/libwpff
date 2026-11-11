@@ -23,6 +23,7 @@ Additional features:
 
 * item recovery
 * handles corrupted encrypted PFF with encryption type none
+* creating 64-bit Unicode PST files (write support): folders, messages, recipients, attachments, embedded messages and named properties
 
 Also see:
 
