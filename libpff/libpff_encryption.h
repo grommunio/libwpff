@@ -38,6 +38,13 @@ ssize_t libpff_encryption_decrypt(
          size_t data_size,
          libcerror_error_t **error );
 
+ssize_t libpff_encryption_encrypt(
+         uint8_t encryption_type,
+         uint32_t key,
+         uint8_t *data,
+         size_t data_size,
+         libcerror_error_t **error );
+
 #if defined( __cplusplus )
 }
 #endif

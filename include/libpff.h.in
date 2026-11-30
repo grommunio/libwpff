@@ -56,6 +56,12 @@ LIBPFF_EXTERN \
 int libpff_get_access_flags_read(
      void );
 
+/* Returns the access flags for writing
+ */
+LIBPFF_EXTERN \
+int libpff_get_access_flags_write(
+     void );
+
 /* Retrieves the narrow system string codepage
  * A value of 0 represents no codepage, UTF-8 encoding is used instead
  * Returns 1 if successful or -1 on error
@@ -200,6 +206,8 @@ int libpff_file_initialize(
      libpff_error_t **error );
 
 /* Frees a file
+ * A file that is open is closed, in which case -1 is returned if libpff_file_close
+ * fails, the file is freed nevertheless
  * Returns 1 if successful or -1 on error
  */
 LIBPFF_EXTERN \
@@ -208,6 +216,15 @@ int libpff_file_free(
      libpff_error_t **error );
 
 /* Signals the file to abort its current activity
+ * For a file opened for writing the functions that write, libpff_file_write_finalize
+ * included, fail from then on and libpff_file_close returns 0, although the file
+ * is not a valid PFF file
+ * An abort that is signalled while libpff_file_write_finalize writes the index trees,
+ * the allocation maps and the file header, or after the file was finalized,
+ * has no effect: the file is finalized
+ * An abort that is signalled while the file is open does not apply to the next
+ * use of the file, libpff_file_close resets it, one that is signalled while
+ * the file is closed applies to the file that is opened next
  * Returns 1 if successful or -1 on error
  */
 LIBPFF_EXTERN \
@@ -216,6 +233,9 @@ int libpff_file_signal_abort(
      libpff_error_t **error );
 
 /* Opens a file
+ * A file that is opened with LIBPFF_OPEN_WRITE is created, an existing file is truncated
+ * The functions of a file that is opened for writing and of its write items
+ * must not be called from more than one thread at the same time
  * Returns 1 if successful or -1 on error
  */
 LIBPFF_EXTERN \
@@ -242,6 +262,10 @@ int libpff_file_open_wide(
 #if defined( LIBPFF_HAVE_BFIO )
 
 /* Opens a file using a Basic File IO (bfio) handle
+ * For LIBPFF_OPEN_WRITE a file IO handle that was opened by the caller must
+ * have been opened for writing and refer to an empty file: the library creates
+ * a file and cannot truncate one that contains data, the handle must support
+ * writing at an offset
  * Returns 1 if successful or -1 on error
  */
 LIBPFF_EXTERN \
@@ -254,6 +278,8 @@ int libpff_file_open_file_io_handle(
 #endif /* defined( LIBPFF_HAVE_BFIO ) */
 
 /* Closes a file
+ * A file opened for writing that was neither finalized nor aborted is not
+ * a valid PFF file, -1 is returned for such a file
  * Returns 0 if successful or -1 on error
  */
 LIBPFF_EXTERN \
@@ -325,6 +351,8 @@ int libpff_file_get_ascii_codepage(
      libpff_error_t **error );
 
 /* Sets the ASCII codepage
+ * For a file opened for writing this is the codepage of the extended ASCII strings
+ * that are set with libpff_write_item_set_entry_value, which are stored as Unicode strings
  * Returns 1 if successful or -1 on error
  */
 LIBPFF_EXTERN \
@@ -437,6 +465,194 @@ int libpff_file_get_recovered_item_by_index(
      libpff_file_t *file,
      int recovered_item_index,
      libpff_item_t **recovered_item,
+     libpff_error_t **error );
+
+/* -------------------------------------------------------------------------
+ * File functions - write
+ * ------------------------------------------------------------------------- */
+
+/* Sets the encryption type: LIBPFF_ENCRYPTION_TYPE_COMPRESSIBLE (default) or LIBPFF_ENCRYPTION_TYPE_NONE
+ * Can only be set before the first write item is retrieved or named property is added,
+ * the functions that only retrieve a value, such as libpff_file_get_record_key
+ * and libpff_file_get_write_size, can be used before
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_set_encryption_type(
+     libpff_file_t *file,
+     uint8_t encryption_type,
+     libpff_error_t **error );
+
+/* Sets the record key (16 bytes) of the message store, used in all entry identifiers
+ * Can only be set before the first write item is retrieved or named property is added,
+ * also see libpff_file_set_encryption_type
+ * If not set a random record key is generated: from random data of the operating
+ * system (/dev/urandom or rand_s) and, where that is not available, from the time,
+ * the process identifier and memory addresses only, which does not guarantee
+ * a record key that no other file has
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_set_record_key(
+     libpff_file_t *file,
+     const uint8_t *record_key,
+     size_t record_key_size,
+     libpff_error_t **error );
+
+/* Retrieves the record key (16 bytes) of the message store of a file opened for writing
+ * If no record key was set it is generated, it can be replaced with
+ * libpff_file_set_record_key as long as that function can be used
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_get_record_key(
+     libpff_file_t *file,
+     uint8_t *record_key,
+     size_t record_key_size,
+     libpff_error_t **error );
+
+/* Retrieves the message store write item
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_get_write_message_store(
+     libpff_file_t *file,
+     libpff_write_item_t **message_store,
+     libpff_error_t **error );
+
+/* Retrieves the write item of a predefined folder, see LIBPFF_WRITE_FOLDER_TYPES
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_get_write_folder(
+     libpff_file_t *file,
+     int folder_type,
+     libpff_write_item_t **folder,
+     libpff_error_t **error );
+
+/* Retrieves the write item of a folder for a specific (node) identifier
+ * If there is no such folder no write item is retrieved
+ * Returns 1 if successful, 0 if no such folder or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_get_write_folder_by_identifier(
+     libpff_file_t *file,
+     uint32_t identifier,
+     libpff_write_item_t **folder,
+     libpff_error_t **error );
+
+/* Adds a named property with a numeric name to the name to id map
+ * and retrieves its entry type (0x8000 or higher)
+ * If the named property exists its entry type is retrieved
+ * The GUID is in little-endian (on-disk) byte order
+ * A file can have 32767 named properties, of which every file has
+ * the 35 with the entry types 0x8000 up to 0x8022
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_add_named_property_by_number(
+     libpff_file_t *file,
+     const uint8_t *guid_data,
+     size_t guid_data_size,
+     uint32_t number,
+     uint32_t *entry_type,
+     libpff_error_t **error );
+
+/* Adds a named property with an UTF-8 encoded string name (without end-of-string character)
+ * to the name to id map and retrieves its entry type (0x8000 or higher)
+ * If the named property exists its entry type is retrieved
+ * Names are compared as they are, except for those of the property set
+ * PS_INTERNET_HEADERS {00020386-0000-0000-C000-000000000046}: Outlook stores
+ * and looks up the names of that property set in lower case, hence the letters
+ * A to Z of such a name are stored in lower case and a name that only differs
+ * in the case of these letters is the same named property
+ * A name has at most 2048 UTF-16 characters
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_add_named_property_by_utf8_name(
+     libpff_file_t *file,
+     const uint8_t *guid_data,
+     size_t guid_data_size,
+     const uint8_t *utf8_string,
+     size_t utf8_string_length,
+     uint32_t *entry_type,
+     libpff_error_t **error );
+
+/* Adds a named property with an UTF-16 encoded string name (without end-of-string character)
+ * to the name to id map and retrieves its entry type (0x8000 or higher)
+ * If the named property exists its entry type is retrieved
+ * The UTF-16 string must be valid: a surrogate that is not part of a surrogate pair is an error
+ * For the names of the property set PS_INTERNET_HEADERS see libpff_file_add_named_property_by_utf8_name
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_add_named_property_by_utf16_name(
+     libpff_file_t *file,
+     const uint8_t *guid_data,
+     size_t guid_data_size,
+     const uint16_t *utf16_string,
+     size_t utf16_string_length,
+     uint32_t *entry_type,
+     libpff_error_t **error );
+
+/* Sets the receive folder for a message class (UTF-8 without end-of-string character)
+ * An empty message class sets the default receive folder (Inbox)
+ * A message class has at most 255 characters in the range 0x20 up to 0x7e and
+ * does not start or end with a period or contain 2 successive periods
+ * Setting a message class again replaces the folder
+ * A file can have 65536 receive folders
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_set_receive_folder(
+     libpff_file_t *file,
+     const uint8_t *utf8_message_class,
+     size_t utf8_message_class_length,
+     libpff_write_item_t *folder,
+     libpff_error_t **error );
+
+/* Retrieves an estimate of the size the file has when it is finalized now
+ * The estimate is not smaller than the number of bytes written so far and
+ * not smaller than the size of the file after it was finalized, it includes
+ * the folders, the receive folders and the named properties that are
+ * written when the file is finalized
+ * The file space of a message that was discarded or of a value that was replaced
+ * is used again, the file however is not truncated: it does not become smaller
+ * than the largest size it had
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_get_write_size(
+     libpff_file_t *file,
+     size64_t *size,
+     libpff_error_t **error );
+
+/* Retrieves the memory in use by the write support:
+ * the index memory (block and node index, grows with the file) and
+ * the table memory (buffers of folder tables that are not sealed)
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_get_write_memory_usage(
+     libpff_file_t *file,
+     size64_t *index_memory_usage,
+     size64_t *table_memory_usage,
+     libpff_error_t **error );
+
+/* Finalizes a file opened for writing: seals all folders, writes the folders,
+ * the message store, the name to id map, the index trees, the allocation maps and the file header
+ * Fails if messages, attachments or recipients are neither committed nor freed
+ * Without a successful finalize the file is not a valid PFF file
+ * Afterwards the write items of the file can only be freed: every other function
+ * of a write item fails, libpff_write_item_get_identifier and
+ * libpff_write_item_get_entry_identifier included, hence the identifiers
+ * that are needed must be retrieved before the file is finalized
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_file_write_finalize(
+     libpff_file_t *file,
      libpff_error_t **error );
 
 /* -------------------------------------------------------------------------
@@ -4049,6 +4265,318 @@ int libpff_attachment_get_item(
  */
 #define libpff_recipients_get_utf16_recipient_display_name( recipients, recipient_index, utf16_string, utf16_string_size, error ) \
         libpff_item_get_entry_value_utf16_string( recipients, recipient_index, LIBPFF_ENTRY_TYPE_RECIPIENT_DISPLAY_NAME, utf16_string, utf16_string_size, 0, error )
+
+/* -------------------------------------------------------------------------
+ * Write item functions
+ * ------------------------------------------------------------------------- */
+
+/* Frees a write item
+ * A message, attachment or recipient that was not committed is discarded:
+ * it is no part of the file and nothing of its data remains in the file
+ * The file space it used is used again or remains unallocated, the file
+ * is not truncated
+ * Freeing a folder or the message store write item discards nothing
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_free(
+     libpff_write_item_t **write_item,
+     libpff_error_t **error );
+
+/* Retrieves the type, see LIBPFF_WRITE_ITEM_TYPES
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_get_type(
+     libpff_write_item_t *write_item,
+     uint8_t *item_type,
+     libpff_error_t **error );
+
+/* Retrieves the (node) identifier
+ * Available for the message store and folders, and for messages and attachments after commit
+ * For a committed recipient the row identifier is retrieved
+ * Fails after the file was finalized or closed
+ * Returns 1 if successful, 0 if not available or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_get_identifier(
+     libpff_write_item_t *write_item,
+     uint32_t *identifier,
+     libpff_error_t **error );
+
+/* Retrieves the entry identifier (LIBPFF_ENTRY_IDENTIFIER_SIZE bytes):
+ * 4 bytes flags (0), 16 bytes record key, 4 bytes (node) identifier
+ * Available for folders, and for messages and associated messages after commit
+ * Fails after the file was finalized or closed
+ * Returns 1 if successful, 0 if not available or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_get_entry_identifier(
+     libpff_write_item_t *write_item,
+     uint8_t *entry_identifier,
+     size_t entry_identifier_size,
+     libpff_error_t **error );
+
+/* Sets an entry (property) value
+ * The value data is in the PFF on-disk format, which is the format
+ * libpff_record_entry_get_data returns, strings have no end-of-string character
+ * Setting an entry type again replaces the value
+ * An extended ASCII string (0x001e, 0x101e) is stored as an Unicode string (0x001f, 0x101f),
+ * it is converted with the ASCII codepage of the file
+ * A multi value of the value types 0x101e, 0x101f and 0x1102 consists of
+ * the number of values at least
+ * The value types 0x0000, 0x0001, 0x000a, 0x00fb, 0x00fd and 0x00fe cannot be stored,
+ * 0x000d is the data (0x3701) of an attachment only, a recipient cannot have
+ * a value of the value type 0x0004
+ * The attachment method (0x3705) 5 of an attachment without an embedded message
+ * is replaced by that of the data of the attachment
+ *
+ * A value that is a column of a table must have the value type of the column
+ * and at most 262144 bytes of data, these are of a message:
+ *   0x0003: 0x0017, 0x0036, 0x0e07, 0x0e17, 0x0e2b, 0x0ea2, 0x1080, 0x1090, 0x1095,
+ *           0x1097, 0x3602, 0x6e01, 0x7003, 0x7007, 0x8010, 0x8011, 0x8014, 0x801f,
+ *           0x8020, 0x8021, 0x8022
+ *   0x000b: 0x0057, 0x0058, 0x6803, 0x8012, 0x8015, 0x8016, 0x8017, 0x801c, 0x801e
+ *   0x001f: 0x001a, 0x0037, 0x0042, 0x0070, 0x1035, 0x3001, 0x6800, 0x682f, 0x7006,
+ *           0x801d
+ *   0x0040: 0x0015, 0x0030, 0x0039, 0x0e06, 0x3008, 0x8019, 0x801a, 0x801b
+ *   0x0102: 0x0071, 0x300b, 0x7004, 0x7005, 0x8018
+ *   0x1003: 0x6805
+ *   0x101f: 0x8013
+ * of a recipient:
+ *   0x0003: 0x0c15, 0x0ffe, 0x3900
+ *   0x000b: 0x0e0f, 0x3a40
+ *   0x001f: 0x3001, 0x3002, 0x3003, 0x39ff
+ *   0x0102: 0x0ff9, 0x0fff, 0x300b
+ * of an attachment: 0x3704 (0x001f), 0x3705 and 0x370b (0x0003)
+ * and of a folder: 0x3001 and 0x3613 (0x001f) of at most 1023 characters
+ * The entry types 0x8010 up to 0x8022 are named properties every file has
+ * The creation time (0x3007) of a message must have the value type 0x0040,
+ * the display name (0x3001) of the message store the value type 0x001f, its
+ * password (0x67ff) the value type 0x0003 and its entry identifiers 0x35e2,
+ * 0x35e4, 0x35e5 and 0x35e6 the value type 0x0102 and 24 bytes of data
+ * Every value of a recipient is a column of the recipient table of its message:
+ * the values of an entry type must have the same value type in all the recipients
+ * of a message and the recipients of a message can have values of 241 entry types
+ * other than those above, a recipient that does not meet this cannot be committed
+ *
+ * The following values are maintained by the library or computed by a reader,
+ * a value that is set is not stored and 0 is returned:
+ *   of a message: 0x003d, 0x0e02, 0x0e03, 0x0e04, 0x0e08, 0x0e12, 0x0e13, 0x0e1b,
+ *     0x0e1d, 0x0ff9, 0x3013, 0x65c6 and 0x6619, of an embedded message 0x0e17
+ *     as well
+ *   of an attachment: 0x0e20, 0x0e21 and 0x0ff9
+ *   of a folder: 0x0ff9, 0x3601, 0x3602, 0x3603, 0x360a, 0x360e, 0x360f, 0x3610
+ *     and 0x3617
+ *   of the message store: 0x0ff9, 0x340e, 0x35df, 0x35e0, 0x35e3 and 0x35e7
+ *   of every write item: 0x0e09, 0x0e30, 0x0e33, 0x0e34, 0x0e38, 0x0e3c, 0x0e3d,
+ *     0x0ff8, 0x0ffa, 0x0ffb, 0x3414, 0x6600 up to 0x67ff, except for 0x67ff of
+ *     the message store, and 0x0ffe and 0x0fff, except for those of a recipient
+ * The library sets the has attachments (0x10) and the associated (0x40) flag
+ * of the message flags (0x0e07) according to the message
+ *
+ * Returns 1 if successful, 0 if the entry is maintained by the library and was not stored
+ * or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_set_entry_value(
+     libpff_write_item_t *write_item,
+     uint32_t entry_type,
+     uint32_t value_type,
+     const uint8_t *value_data,
+     size_t value_data_size,
+     libpff_error_t **error );
+
+/* Sets an entry value of type LIBPFF_VALUE_TYPE_STRING_UNICODE from an UTF-8 encoded string
+ * (without end-of-string character)
+ * Returns 1 if successful, 0 if the entry is maintained by the library and was not stored
+ * or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_set_entry_value_utf8_string(
+     libpff_write_item_t *write_item,
+     uint32_t entry_type,
+     const uint8_t *utf8_string,
+     size_t utf8_string_length,
+     libpff_error_t **error );
+
+/* Sets an entry value of type LIBPFF_VALUE_TYPE_STRING_UNICODE from an UTF-16 encoded string
+ * in host byte order (without end-of-string character)
+ * The UTF-16 string must be valid: a surrogate that is not part of a surrogate pair
+ * is an error, libpff_write_item_set_entry_value stores a string as it is
+ * Returns 1 if successful, 0 if the entry is maintained by the library and was not stored
+ * or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_set_entry_value_utf16_string(
+     libpff_write_item_t *write_item,
+     uint32_t entry_type,
+     const uint16_t *utf16_string,
+     size_t utf16_string_length,
+     libpff_error_t **error );
+
+/* Sets a multi value entry from its elements
+ * The value type is the multi value type (0x1002 to 0x1102), the elements are in the PFF on-disk format
+ * Returns 1 if successful, 0 if the entry is maintained by the library and was not stored
+ * or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_set_entry_multi_value(
+     libpff_write_item_t *write_item,
+     uint32_t entry_type,
+     uint32_t value_type,
+     const uint8_t * const *values_data,
+     const size_t *values_data_sizes,
+     int number_of_values,
+     libpff_error_t **error );
+
+/* Opens a stream to write the value of an entry in parts
+ * Supported for messages and attachments and the value types 0x001f, 0x0102 and,
+ * for the entry type 0x3701 of an attachment, 0x000d (object data)
+ * An extended ASCII string (0x001e) cannot be written in parts: it is not converted,
+ * set it with libpff_write_item_set_entry_value or write it as Unicode string
+ * A value has less than 4 GiB of data, a value that is a column of a table
+ * at most 262144 bytes, see libpff_write_item_set_entry_value
+ * The functions that read a file cannot read a value of more than 128 MiB
+ * Only one stream can be open per write item
+ * Returns 1 if successful, 0 if the entry is maintained by the library (no stream is opened)
+ * or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_open_entry_value_stream(
+     libpff_write_item_t *write_item,
+     uint32_t entry_type,
+     uint32_t value_type,
+     libpff_error_t **error );
+
+/* Writes data to the open entry value stream
+ * Returns the number of bytes written or -1 on error
+ */
+LIBPFF_EXTERN \
+ssize_t libpff_write_item_write_entry_value_buffer(
+         libpff_write_item_t *write_item,
+         const uint8_t *buffer,
+         size_t buffer_size,
+         libpff_error_t **error );
+
+/* Closes the open entry value stream and sets the entry value
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_close_entry_value_stream(
+     libpff_write_item_t *write_item,
+     libpff_error_t **error );
+
+/* Commits a message, attachment or recipient: writes it and links it into its parent
+ * The sub items of the write item must have been committed or freed
+ * For a folder or the message store this function has no effect,
+ * these are written by libpff_file_write_finalize
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_item_commit(
+     libpff_write_item_t *write_item,
+     libpff_error_t **error );
+
+/* -------------------------------------------------------------------------
+ * Write folder functions
+ * ------------------------------------------------------------------------- */
+
+/* Adds a sub folder
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_folder_add_sub_folder(
+     libpff_write_item_t *folder,
+     libpff_write_item_t **sub_folder,
+     libpff_error_t **error );
+
+/* Determines if a message can be added to the folder
+ * Returns 1 if a message can be added, 0 if the contents were sealed or
+ * a format limit of the folder tables is reached, or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_folder_can_add_message(
+     libpff_write_item_t *folder,
+     libpff_error_t **error );
+
+/* Adds a message
+ * The message becomes part of the folder when it is committed
+ * A folder can have more than 65535 messages, which Outlook lists and opens,
+ * the Inbox Repair Tool (scanpst) however reports the contents table
+ * of such a folder ("bad row count") and builds it again, also if the table
+ * was written by Outlook or by the tool itself
+ * The same applies to the sub folders of a folder and to the recipients and
+ * the attachments of a message
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_folder_add_message(
+     libpff_write_item_t *folder,
+     libpff_write_item_t **message,
+     libpff_error_t **error );
+
+/* Seals the contents of the folder: writes the contents tables and releases their buffers
+ * No messages can be added afterwards, sub folders and entry values remain possible
+ * Fails if the folder has messages that are neither committed nor freed
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_folder_seal_contents(
+     libpff_write_item_t *folder,
+     libpff_error_t **error );
+
+/* -------------------------------------------------------------------------
+ * Write message functions
+ * ------------------------------------------------------------------------- */
+
+/* Sets whether a message added to a folder is an associated (FAI) message
+ * Can be set until the message is committed
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_message_set_associated(
+     libpff_write_item_t *message,
+     uint8_t is_associated,
+     libpff_error_t **error );
+
+/* Adds a recipient
+ * A recipient that is committed without a recipient type (0x0c15) gets 1 (To),
+ * one without a display name (0x3001) an empty one
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_message_add_recipient(
+     libpff_write_item_t *message,
+     libpff_write_item_t **recipient,
+     libpff_error_t **error );
+
+/* Adds an attachment
+ * The attachments, the larger values, the recipient table and the attachment
+ * table of a message are its sub nodes, of which a message can have 173400
+ * An attachment that would not leave room for the other sub nodes cannot be committed
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_message_add_attachment(
+     libpff_write_item_t *message,
+     libpff_write_item_t **attachment,
+     libpff_error_t **error );
+
+/* -------------------------------------------------------------------------
+ * Write attachment functions
+ * ------------------------------------------------------------------------- */
+
+/* Adds the embedded message of an attachment
+ * An attachment has either data (entry type 0x3701) or one embedded message
+ * At most 32 messages can be embedded in each other
+ * Returns 1 if successful or -1 on error
+ */
+LIBPFF_EXTERN \
+int libpff_write_attachment_add_embedded_message(
+     libpff_write_item_t *attachment,
+     libpff_write_item_t **message,
+     libpff_error_t **error );
 
 #if defined( __cplusplus )
 }

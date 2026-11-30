@@ -18,7 +18,8 @@ bin_PROGRAMS = \
 	message_fuzzer \
 	multi_value_fuzzer \
 	record_entry_fuzzer \
-	record_set_fuzzer
+	record_set_fuzzer \
+	write_fuzzer
 
 file_fuzzer_SOURCES = \
 	file_fuzzer.cc \
@@ -145,6 +146,24 @@ record_set_fuzzer_LDADD = \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
 	@LIBINTL@
+
+write_fuzzer_SOURCES = \
+	ossfuzz_libbfio.h \
+	ossfuzz_libpff.h \
+	write_fuzzer.cc
+
+write_fuzzer_LDADD = \
+	@LIB_FUZZING_ENGINE@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@LIBINTL@
 endif
 
 DISTCLEANFILES = \
@@ -166,3 +185,5 @@ splint-local:
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(record_entry_fuzzer_SOURCES)
 	@echo "Running splint on record_set_fuzzer ..."
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(record_set_fuzzer_SOURCES)
+	@echo "Running splint on write_fuzzer ..."
+	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(write_fuzzer_SOURCES)

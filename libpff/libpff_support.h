@@ -44,6 +44,10 @@ int libpff_get_access_flags_read(
      void );
 
 LIBPFF_EXTERN \
+int libpff_get_access_flags_write(
+     void );
+
+LIBPFF_EXTERN \
 int libpff_get_codepage(
      int *codepage,
      libcerror_error_t **error );

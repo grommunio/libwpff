@@ -207,6 +207,7 @@ typedef intptr_t libpff_multi_value_t;
 typedef intptr_t libpff_name_to_id_map_entry_t;
 typedef intptr_t libpff_record_entry_t;
 typedef intptr_t libpff_record_set_t;
+typedef intptr_t libpff_write_item_t;
 
 #ifdef __cplusplus
 }

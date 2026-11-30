@@ -98,7 +98,35 @@ check_PROGRAMS = \
 	pff_test_tools_info_handle \
 	pff_test_tools_output \
 	pff_test_tools_signal \
-	pff_test_value_type
+	pff_test_value_type \
+	pff_test_write_allocation_maps \
+	pff_test_write_allocator \
+	pff_test_write_api \
+	pff_test_write_attachment \
+	pff_test_write_block_index \
+	pff_test_write_bth \
+	pff_test_write_columns \
+	pff_test_write_data_tree \
+	pff_test_write_file \
+	pff_test_write_file_header \
+	pff_test_write_heap \
+	pff_test_write_index_tree \
+	pff_test_write_io \
+	pff_test_write_message \
+	pff_test_write_name_to_id_map \
+	pff_test_write_ndb \
+	pff_test_write_ndb_file \
+	pff_test_write_node_index \
+	pff_test_write_property_context \
+	pff_test_write_property_set \
+	pff_test_write_read \
+	pff_test_write_stress \
+	pff_test_write_sub_node_tree \
+	pff_test_write_table_context \
+	pff_test_write_trailer \
+	pff_test_write_transaction \
+	pff_test_write_value \
+	pff_test_write_variants
 
 pff_test_allocation_table_SOURCES = \
 	pff_test_allocation_table.c \
@@ -509,6 +537,7 @@ pff_test_item_tree_SOURCES = \
 	pff_test_unused.h
 
 pff_test_item_tree_LDADD = \
+	@LIBCDATA_LIBADD@ \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 
@@ -628,13 +657,16 @@ pff_test_multi_value_LDADD = \
 	@LIBCERROR_LIBADD@
 
 pff_test_name_to_id_map_entry_SOURCES = \
+	pff_test_libcerror.h \
 	pff_test_libpff.h \
 	pff_test_macros.h \
+	pff_test_memory.h \
 	pff_test_name_to_id_map_entry.c \
 	pff_test_unused.h
 
 pff_test_name_to_id_map_entry_LDADD = \
-	../libpff/libpff.la
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
 
 pff_test_notify_SOURCES = \
 	pff_test_libcerror.h \
@@ -830,6 +862,563 @@ pff_test_value_type_LDADD = \
 	../libpff/libpff.la \
 	@LIBCERROR_LIBADD@
 
+pff_test_write_allocation_maps_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_allocation_maps.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_allocation_maps_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_allocator_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_allocator.c
+
+pff_test_write_allocator_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_api_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_api.c \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_api_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_attachment_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_attachment.c \
+	pff_test_write_functions.c pff_test_write_functions.h
+
+pff_test_write_attachment_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_block_index_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_block_index.c
+
+pff_test_write_block_index_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_bth_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_bth.c \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_bth_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_columns_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_columns.c
+
+pff_test_write_columns_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_data_tree_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_data_tree.c \
+	pff_test_write_offsets_index.c pff_test_write_offsets_index.h \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_data_tree_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_file_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_file.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_file_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_file_header_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_file_header.c
+
+pff_test_write_file_header_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_heap_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_heap.c \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_heap_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_index_tree_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_index_tree.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_index_tree_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_io_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_io.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_io_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_message_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_message.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_message_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_name_to_id_map_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_name_to_id_map.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_name_to_id_map_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_ndb_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_ndb.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_ndb_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_ndb_file_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_ndb_file.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_ndb_file_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_node_index_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_node_index.c
+
+pff_test_write_node_index_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_property_context_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_property_context.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_property_context_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_property_set_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_property_set.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_property_set_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_read_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_read.c
+
+pff_test_write_read_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_stress_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_stress.c
+
+pff_test_write_stress_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_sub_node_tree_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_sub_node_tree.c \
+	pff_test_write_offsets_index.c pff_test_write_offsets_index.h \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_sub_node_tree_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_table_context_SOURCES = \
+	pff_test_libbfio.h \
+	pff_test_libcdata.h \
+	pff_test_libcerror.h \
+	pff_test_libfcache.h \
+	pff_test_libfdata.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_ltp.c pff_test_write_ltp.h \
+	pff_test_write_table_context.c \
+	pff_test_write_sparse_io.c pff_test_write_sparse_io.h
+
+pff_test_write_table_context_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_trailer_SOURCES = \
+	pff_test_functions.c pff_test_functions.h \
+	pff_test_libbfio.h \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_trailer.c
+
+pff_test_write_trailer_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_transaction_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_transaction.c
+
+pff_test_write_transaction_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_value_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_memory.c pff_test_memory.h \
+	pff_test_unused.h \
+	pff_test_write_value.c
+
+pff_test_write_value_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
+pff_test_write_variants_SOURCES = \
+	pff_test_libcerror.h \
+	pff_test_libpff.h \
+	pff_test_macros.h \
+	pff_test_unused.h \
+	pff_test_write_functions.c pff_test_write_functions.h \
+	pff_test_write_variants.c
+
+pff_test_write_variants_LDADD = \
+	../libpff/libpff.la \
+	@LIBCERROR_LIBADD@
+
 AUTOM4TE = autom4te
 AUTOTEST = $(AUTOM4TE) --language=autotest
 
@@ -844,6 +1433,21 @@ atconfig: $(top_builddir)/config.status
 	cd $(top_builddir) && $(SHELL) ./config.status tests/$@
 
 check-build: $(check_PROGRAMS)
+
+# Not part of the check target, since it compiles all the test sources again
+check-dll-import: test_dll_import.sh
+	@CC="$(CC)" NM="$(NM)" CPPFLAGS="$(DEFS) $(DEFAULT_INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS)" $(SHELL) $(srcdir)/test_dll_import.sh "$(srcdir)" . || test $$? -eq 77
+
+# Runs the pstcheck tests and the library tests with pstcheck and the large
+# folder tests enabled, requires python3
+check-pstcheck: $(check_AUTOTESTS)
+	python3 -m unittest discover -s "$(srcdir)/pstcheck" -p 'test_*.py'
+	@fail=0; \
+	for test_suite in $(check_AUTOTESTS); do \
+		PFF_TEST_PSTCHECK="$(abs_srcdir)/pstcheck/pstcheck.py" PFF_TEST_WRITE_LARGE_FOLDER=1 $(AM_TESTS_ENVIRONMENT) $(SHELL) "./$$test_suite" $(TESTSUITEFLAGS) || fail=1; \
+		echo ""; \
+	done; \
+	exit $$fail
 
 check-local: $(check_AUTOTESTS)
 	@fail=0; \
@@ -909,8 +1513,28 @@ test_tools: \
 
 EXTRA_DIST = \
 	$(check_SCRIPTS) \
+	data/write_contents_table.1 \
+	data/write_name_to_id_map.1 \
+	data/write_property_context.1 \
+	data/write_receive_folder_table.1 \
+	data/write_table_context.1 \
+	data/write_table_template.1 \
+	data/write_table_template.2 \
+	data/write_table_template.3 \
+	data/write_table_template.4 \
+	data/write_table_template.5 \
+	data/write_table_template.6 \
 	generate_test_inputs.sh \
 	package.m4 \
+	pstcheck/README.md \
+	pstcheck/ltp.py \
+	pstcheck/msg.py \
+	pstcheck/ndb.py \
+	pstcheck/pstcheck.py \
+	pstcheck/test_ltp.py \
+	pstcheck/test_msg.py \
+	pstcheck/test_ndb.py \
+	test_dll_import.sh \
 	test_library.at \
 	test_macros.at \
 	test_manpages.at \

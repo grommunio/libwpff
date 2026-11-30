@@ -70,6 +70,34 @@ MSVSCPP_FILES = \
 	pff_test_tools_output/pff_test_tools_output.vcproj \
 	pff_test_tools_signal/pff_test_tools_signal.vcproj \
 	pff_test_value_type/pff_test_value_type.vcproj \
+	pff_test_write_allocation_maps/pff_test_write_allocation_maps.vcproj \
+	pff_test_write_allocator/pff_test_write_allocator.vcproj \
+	pff_test_write_api/pff_test_write_api.vcproj \
+	pff_test_write_attachment/pff_test_write_attachment.vcproj \
+	pff_test_write_block_index/pff_test_write_block_index.vcproj \
+	pff_test_write_bth/pff_test_write_bth.vcproj \
+	pff_test_write_columns/pff_test_write_columns.vcproj \
+	pff_test_write_data_tree/pff_test_write_data_tree.vcproj \
+	pff_test_write_file/pff_test_write_file.vcproj \
+	pff_test_write_file_header/pff_test_write_file_header.vcproj \
+	pff_test_write_heap/pff_test_write_heap.vcproj \
+	pff_test_write_index_tree/pff_test_write_index_tree.vcproj \
+	pff_test_write_io/pff_test_write_io.vcproj \
+	pff_test_write_message/pff_test_write_message.vcproj \
+	pff_test_write_name_to_id_map/pff_test_write_name_to_id_map.vcproj \
+	pff_test_write_ndb/pff_test_write_ndb.vcproj \
+	pff_test_write_ndb_file/pff_test_write_ndb_file.vcproj \
+	pff_test_write_node_index/pff_test_write_node_index.vcproj \
+	pff_test_write_property_context/pff_test_write_property_context.vcproj \
+	pff_test_write_property_set/pff_test_write_property_set.vcproj \
+	pff_test_write_read/pff_test_write_read.vcproj \
+	pff_test_write_stress/pff_test_write_stress.vcproj \
+	pff_test_write_sub_node_tree/pff_test_write_sub_node_tree.vcproj \
+	pff_test_write_table_context/pff_test_write_table_context.vcproj \
+	pff_test_write_trailer/pff_test_write_trailer.vcproj \
+	pff_test_write_transaction/pff_test_write_transaction.vcproj \
+	pff_test_write_value/pff_test_write_value.vcproj \
+	pff_test_write_variants/pff_test_write_variants.vcproj \
 	pffexport/pffexport.vcproj \
 	pffinfo/pffinfo.vcproj \
 	pypff/pypff.vcproj \

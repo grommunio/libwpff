@@ -517,6 +517,7 @@ int libpff_name_to_id_map_read(
 		     name_to_id_map_class_identifiers_data_size,
 		     name_to_id_map_strings_record_data,
 		     name_to_id_map_strings_record_data_size,
+		     io_handle->file_type,
 		     error ) != 1 )
 		{
 			libcerror_error_set(
@@ -593,6 +594,9 @@ on_error:
 }
 
 /* Read the name to id map entry
+ * The names of a 64-bit file are UTF-16 little-endian strings,
+ * those of a 32-bit file and names of an odd size are considered to be
+ * extended ASCII strings if they do not contain zero bytes
  * Returns 1 if successful or -1 on error
  */
 int libpff_name_to_id_map_entry_read(
@@ -603,6 +607,7 @@ int libpff_name_to_id_map_entry_read(
      size_t name_to_id_map_class_identifiers_data_size,
      uint8_t *name_to_id_map_strings_data,
      size_t name_to_id_map_strings_data_size,
+     uint8_t file_type,
      libcerror_error_t **error )
 {
 	libpff_internal_name_to_id_map_entry_t *internal_name_to_id_map_entry = NULL;
@@ -737,7 +742,10 @@ int libpff_name_to_id_map_entry_read(
 			 goto on_error;
 		}
 	}
-	else if( name_to_id_map_entry_type == 5 )
+	/* The class identifier indexes 1 and 2 stand for PS_MAPI and PS_PUBLIC_STRINGS,
+	 * for names with a numeric value as well as for names with a string value ([MS-PST] 2.4.7.1)
+	 */
+	else if( ( name_to_id_map_entry_type / 2 ) == 2 )
 	{
 		if( memory_copy(
 		     internal_name_to_id_map_entry->guid,
@@ -749,6 +757,23 @@ int libpff_name_to_id_map_entry_read(
 			 LIBCERROR_ERROR_DOMAIN_MEMORY,
 			 LIBCERROR_MEMORY_ERROR_COPY_FAILED,
 			 "%s: unable to set public strings class identifier.",
+			 function );
+
+			 goto on_error;
+		}
+	}
+	else if( ( name_to_id_map_entry_type / 2 ) == 1 )
+	{
+		if( memory_copy(
+		     internal_name_to_id_map_entry->guid,
+		     libfmapi_class_identifier_mapi,
+		     16 ) == NULL )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_MEMORY,
+			 LIBCERROR_MEMORY_ERROR_COPY_FAILED,
+			 "%s: unable to set MAPI class identifier.",
 			 function );
 
 			 goto on_error;
@@ -774,7 +799,7 @@ int libpff_name_to_id_map_entry_read(
 			 libfmapi_class_identifier_get_name(
 			  internal_name_to_id_map_entry->guid ) );
 		}
-		else if( name_to_id_map_entry_type == 5 )
+		else if( name_to_id_map_entry_type >= 2 )
 		{
 			libcnotify_printf(
 			 "%s: entry: %03d name to id map entry type\t\t: 0x%04" PRIx16 " (class: %s)\n",
@@ -898,25 +923,33 @@ int libpff_name_to_id_map_entry_read(
 
 				goto on_error;
 			}
-			result = libpff_value_type_string_contains_zero_bytes(
-				  name_to_id_map_string_data,
-				  (size_t) name_to_id_map_string_size,
-				  error ) ;
-
-			if( result == -1 )
+			/* The string stream of a 64-bit file contains UTF-16 little-endian
+			 * strings, also see [MS-PST] 2.4.7.6, such a string does not
+			 * contain zero bytes if it consists of e.g. Cyrillic characters
+			 */
+			if( ( file_type == LIBPFF_FILE_TYPE_32BIT )
+			 || ( ( name_to_id_map_string_size % 2 ) != 0 ) )
 			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-				 "%s: unable to determine name to id map entry string contains zero bytes.",
-				 function );
+				result = libpff_value_type_string_contains_zero_bytes(
+					  name_to_id_map_string_data,
+					  (size_t) name_to_id_map_string_size,
+					  error ) ;
 
-				goto on_error;
-			}
-			else if( result == 0 )
-			{
-				internal_name_to_id_map_entry->is_ascii_string = 1;
+				if( result == -1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+					 "%s: unable to determine name to id map entry string contains zero bytes.",
+					 function );
+
+					goto on_error;
+				}
+				else if( result == 0 )
+				{
+					internal_name_to_id_map_entry->is_ascii_string = 1;
+				}
 			}
 			internal_name_to_id_map_entry->string_value = (uint8_t *) memory_allocate(
 			                                                           sizeof( uint8_t ) * (size_t) name_to_id_map_string_size );

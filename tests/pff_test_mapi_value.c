@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -40,6 +41,14 @@ uint8_t pff_test_mapi_value_string_ascii_data[ 13 ] = {
 uint8_t pff_test_mapi_value_string_unicode_data[ 26 ] = {
 	0x4a, 0x00, 0x6f, 0x00, 0x61, 0x00, 0x63, 0x00, 0x68, 0x00, 0x69, 0x00, 0x6d, 0x00, 0x20, 0x00,
 	0x4d, 0x00, 0x65, 0x00, 0x74, 0x00, 0x7a, 0x00, 0x00, 0x00 };
+
+/* U+FEFF "a" */
+uint8_t pff_test_mapi_value_string_bom1_data[ 4 ] = {
+	0xff, 0xfe, 0x61, 0x00 };
+
+/* U+FFFE U+FEFF "b" and an end of string character */
+uint8_t pff_test_mapi_value_string_bom2_data[ 8 ] = {
+	0xfe, 0xff, 0xff, 0xfe, 0x62, 0x00, 0x00, 0x00 };
 
 #if defined( __GNUC__ ) && !defined( LIBPFF_DLL_IMPORT )
 
@@ -925,6 +934,549 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the string functions with a value that starts with U+FEFF or U+FFFE:
+ * these are characters of the string, not a byte order mark of the encoding
+ * Returns 1 if successful or 0 if not
+ */
+int pff_test_mapi_value_byte_order_mark(
+     void )
+{
+	uint8_t utf8_string[ 16 ];
+	uint16_t utf16_string[ 16 ];
+
+	uint8_t expected_utf8_string1[ 5 ] = {
+		0xef, 0xbb, 0xbf, 0x61, 0x00 };
+
+	uint8_t expected_utf8_string2[ 8 ] = {
+		0xef, 0xbf, 0xbe, 0xef, 0xbb, 0xbf, 0x62, 0x00 };
+
+	uint8_t expected_utf8_string3[ 4 ] = {
+		0xef, 0xbb, 0xbf, 0x00 };
+
+	libcerror_error_t *error  = NULL;
+	size_t number_of_marks    = 0;
+	size_t utf16_string_size  = 0;
+	size_t utf8_string_size   = 0;
+	int result                = 0;
+
+	/* Test the number of byte order marks
+	 */
+	result = libpff_mapi_value_get_number_of_byte_order_marks(
+	          pff_test_mapi_value_string_unicode_data,
+	          26,
+	          &number_of_marks,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "number_of_marks",
+	 number_of_marks,
+	 (size_t) 0 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_number_of_byte_order_marks(
+	          pff_test_mapi_value_string_bom2_data,
+	          8,
+	          &number_of_marks,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "number_of_marks",
+	 number_of_marks,
+	 (size_t) 2 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* An incomplete character at the end is no mark
+	 */
+	result = libpff_mapi_value_get_number_of_byte_order_marks(
+	          pff_test_mapi_value_string_bom2_data,
+	          3,
+	          &number_of_marks,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "number_of_marks",
+	 number_of_marks,
+	 (size_t) 1 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_number_of_byte_order_marks(
+	          NULL,
+	          8,
+	          &number_of_marks,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libpff_mapi_value_get_number_of_byte_order_marks(
+	          pff_test_mapi_value_string_bom2_data,
+	          8,
+	          NULL,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* U+FEFF "a", without end of string character
+	 */
+	result = libpff_mapi_value_get_data_as_utf8_string_size(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          4,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          &utf8_string_size,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 5 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_data_as_utf8_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          4,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf8_string,
+	          5,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf8_string,
+	          expected_utf8_string1,
+	          5 );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libpff_mapi_value_get_data_as_utf16_string_size(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          4,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          &utf16_string_size,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_string_size",
+	 utf16_string_size,
+	 (size_t) 3 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_data_as_utf16_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          4,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf16_string,
+	          3,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 0 ]",
+	 (int) utf16_string[ 0 ],
+	 0xfeff );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 1 ]",
+	 (int) utf16_string[ 1 ],
+	 0x0061 );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 2 ]",
+	 (int) utf16_string[ 2 ],
+	 0 );
+
+	/* U+FFFE U+FEFF "b" and an end of string character
+	 */
+	result = libpff_mapi_value_get_data_as_utf8_string_size(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom2_data,
+	          8,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          &utf8_string_size,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 8 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_data_as_utf8_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom2_data,
+	          8,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf8_string,
+	          8,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf8_string,
+	          expected_utf8_string2,
+	          8 );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libpff_mapi_value_get_data_as_utf16_string_size(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom2_data,
+	          8,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          &utf16_string_size,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_string_size",
+	 utf16_string_size,
+	 (size_t) 4 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_data_as_utf16_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom2_data,
+	          8,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf16_string,
+	          4,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 0 ]",
+	 (int) utf16_string[ 0 ],
+	 0xfffe );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 1 ]",
+	 (int) utf16_string[ 1 ],
+	 0xfeff );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 2 ]",
+	 (int) utf16_string[ 2 ],
+	 0x0062 );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 3 ]",
+	 (int) utf16_string[ 3 ],
+	 0 );
+
+	/* U+FEFF only
+	 */
+	result = libpff_mapi_value_get_data_as_utf8_string_size(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          2,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          &utf8_string_size,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 4 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_data_as_utf8_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          2,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf8_string,
+	          4,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf8_string,
+	          expected_utf8_string3,
+	          4 );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libpff_mapi_value_get_data_as_utf16_string_size(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          2,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          &utf16_string_size,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_string_size",
+	 utf16_string_size,
+	 (size_t) 2 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libpff_mapi_value_get_data_as_utf16_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          2,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf16_string,
+	          2,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PFF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 0 ]",
+	 (int) utf16_string[ 0 ],
+	 0xfeff );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "utf16_string[ 1 ]",
+	 (int) utf16_string[ 1 ],
+	 0 );
+
+	/* Test error cases: a string that is too small
+	 */
+	result = libpff_mapi_value_get_data_as_utf8_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          4,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf8_string,
+	          4,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libpff_mapi_value_get_data_as_utf8_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          2,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf8_string,
+	          3,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libpff_mapi_value_get_data_as_utf16_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          4,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf16_string,
+	          2,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libpff_mapi_value_get_data_as_utf16_string(
+	          LIBPFF_VALUE_TYPE_STRING_UNICODE,
+	          pff_test_mapi_value_string_bom1_data,
+	          2,
+	          LIBPFF_CODEPAGE_WINDOWS_1252,
+	          utf16_string,
+	          1,
+	          &error );
+
+	PFF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PFF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBPFF_DLL_IMPORT ) */
 
 /* The main program
@@ -963,6 +1515,10 @@ int main(
 	PFF_TEST_RUN(
 	 "libpff_mapi_value_get_data_as_utf16_string",
 	 pff_test_mapi_value_get_data_as_utf16_string )
+
+	PFF_TEST_RUN(
+	 "libpff_mapi_value_get_number_of_byte_order_marks",
+	 pff_test_mapi_value_byte_order_mark )
 
 #endif /* defined( __GNUC__ ) && !defined( LIBPFF_DLL_IMPORT ) */
 

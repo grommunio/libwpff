@@ -104,6 +104,8 @@ Added missing information about 64-bit array type
 | 0.0.46 | J.B. Metz | August 2013 | Additional information about Outlook 2013 OST (64-bit 4k page) format.
 | 0.0.47 | J.B. Metz | July 2018 | Switched to asciidoc format.
 | 0.0.48 | J.B. Metz | July 2020 | Changes for formatting.
+| 0.0.49 | grommunio | November 2026 | Added information about the page and block signature, the position of the free maps and the density list. +
+Added notes about creating a 64-bit PST file.
 |===
 
 :numbered:
@@ -445,6 +447,30 @@ See section: <<page_types,Page types>>
 | 4080 | 8 | | The back pointer
 | 4088 | 8 | | [yellow-background]*Unknown*
 |===
+
+=== [[page_signature]]The page signature and back pointer
+
+The back pointer of a page is an identifier. According to `[MS-PST]`
+(section 2.2.2.7.1) the allocation tables and the free maps use their file
+offset as back pointer and have a signature of 0. The index B-tree nodes and
+the density list have a back pointer that is taken from the next (available)
+index back pointer in the file header and a signature that is calculated from
+the file offset and the back pointer (`[MS-PST]` section 5.5):
+
+....
+value = ( file offset XOR back pointer ) AND 0xffffffff
+signature = ( value >> 16 ) XOR ( value AND 0xffff )
+....
+
+The same calculation is used for the signature in the block footer, with the
+block identifier as the back pointer.
+
+[NOTE]
+The index B-tree nodes each use a new value of the next (available) index back
+pointer. The density list is written with its current value, without increasing
+it. E.g. in an empty PST file created by Outlook the next (available) index back
+pointer in the file header and the back pointer of the density list are both
+0x17f, which at offset 0x4200 gives the signature 0x437f.
 
 === [[page_types]]Page types
 
@@ -959,6 +985,33 @@ free map data represents a separate data allocation table.
 The free map with page type 0x85 addresses free pages. Every bit in the free
 map data represents a separate page allocation table.
 
+=== The position of the free maps in the 64-bit format
+
+`[MS-PST]` does not provide the file offsets of the free maps. In 64-bit PST
+files written by Outlook the free maps are found at the following positions,
+where a section is the range of 253952 bytes addressed by one data allocation
+table and section 0 starts at offset 0x4400:
+
+[cols="1,1,5",options="header"]
+|===
+| Page type | Offset in section | Sections
+| 0x84 | 0 | Every section
+| 0x83 | 512 | Every 8th section, starting with section 0
+| 0x82 | 1024 | Every 496th section, starting with section 128
+| 0x85 | 1024 | Every 31744th section, starting with section 8192
+|===
+
+Hence the first free map with page type 0x82 is found in files larger than
+approximately 31 MiB and the first free map with page type 0x85 in files larger
+than approximately 1.9 GiB.
+
+A byte in the free map with page type 0x82 contains the largest number of
+consecutive free 64 byte blocks of the corresponding data allocation table,
+with a maximum of 255. The first byte of the first free map corresponds to
+section 128, the first 128 sections are described by the initial data free map
+in the file header. Files have been seen where these bytes do not match the data
+allocation tables or are all 0xff.
+
 === [[free_map_notes]]Notes
 
 Page type 0x85 seen in 32-bit PFF.
@@ -1091,6 +1144,42 @@ determined by the following calculation:*
 ....
 offset = page number x page size (512)
 ....
+
+[NOTE]
+According to `[MS-PST]` (section 2.2.2.7.4.1) and to the 64-bit PST files
+written by Outlook that were analyzed, the page number is the index of the data
+allocation table instead, where 0 is the data allocation table at offset
+0x4400:
+
+....
+offset = 0x4400 + ( page number x 253952 )
+....
+
+=== [[density_list_notes]]Notes
+
+Observations in 64-bit PST files written by Outlook:
+
+* The signature and the back pointer of the density list are those of a page
+that uses the next (available) index back pointer, see section:
+<<page_signature,The page signature and back pointer>>. Density lists with a
+back pointer smaller than the next (available) index back pointer in the file
+header have been seen, the entries of such a density list do not have to match
+the data allocation tables.
+* In a file with a single data allocation table the flags, the number of list
+entries and the next page index are 0.
+* In larger files the flags are 0x01 (DFL_BACKFILL_COMPLETE) and the next page
+index is the index of the data allocation table that is used for the next
+allocation. This data allocation table is not part of the list.
+* The list entries are sorted by the number of free entries in descending order
+and, for the same number of free entries, by the page number in ascending
+order. The list is truncated to 119 entries.
+* The number of free entries of a data allocation table without data is 3960,
+or 3952 if it is followed by a page allocation table.
+* According to `[MS-PST]` (section 2.2.2.7.4.2) a density list with an invalid
+checksum must be ignored and should be recreated. Files written by other
+software have been seen with an empty (zero byte) density list page or with a
+density list that uses its file offset as back pointer and has an invalid
+checksum.
 
 == Blocks
 
@@ -2802,6 +2891,185 @@ MacBinary III version (0x82)
 | 0x4000 | | invisible
 | 0x8000 | | locked
 |===
+
+== Creating a PFF
+
+This chapter contains notes about creating a 64-bit Unicode PST file that is
+accepted by Outlook, in addition to what is described by `[MS-PST]`. The notes
+are based on the PST files written by Outlook that were analyzed and on the
+files written by libpff.
+
+=== The file header and the allocation tables
+
+* The data version in the file header is 23 and the content version is 19. The
+encryption type is compressible encryption or none.
+* A bit in an allocation table is set if the corresponding 64 byte block
+(page type 0x84) or 512 byte block (page type 0x83) is in use. The most
+significant bit of a byte corresponds to the first block.
+* A data allocation table marks itself, the other pages, and every block
+including its footer and alignment padding as in use. The total available data
+size in the file header is 64 times the number of unset bits in all the data
+allocation tables.
+* In a page allocation table all bits are set unless the file contains free
+pages, the total available page size in the file header is 512 times the number
+of unset bits.
+* The file size is 0x4400 plus a multiple of 253952 bytes. The offset of the
+last data allocation table in the file header is that of the data allocation
+table of the last section.
+* The 32 descriptor index high water marks in the file header are larger than
+the identifier value of every node of the corresponding node identifier type.
+Outlook also uses them for the identifiers of local descriptors, e.g. of the
+node identifier types 0x05 and 0x1f. The high water marks of the node identifier
+types 0x02, 0x0d, 0x0e and 0x0f have the same value, since a folder and its 3
+related items share the identifier value.
+
+=== The blocks and the index B-trees
+
+* The first block identifier is 4. Block identifiers increase by 4, bit 1
+(0x02) is set for internal blocks: the array and the local descriptors.
+* The reference count of a block in the (file) offset index is the number of
+references to the block plus 1, hence 2 for a block that is used once.
+* The data size in the block footer and in the (file) offset index is the size
+of the data without the alignment padding and the block footer. A node without
+data has the data identifier 0 and no block.
+* Outlook fills the leaf nodes of the (file) offset index B-tree with 18 of at
+most 20 entries and the leaf nodes of the descriptor index B-tree with 14 of at
+most 15 entries.
+* The padding in the index B-tree entries is 0.
+* The entries of the local descriptors are sorted by identifier. The upper 32
+bits of the identifier are 0.
+* An array has at most 1021 entries (block identifiers) in the 64-bit format,
+an array of arrays is used for more than 1021 data blocks. The total data size
+of a node is stored as a 32-bit value, which limits a single value or
+attachment to 4 GiB - 1.
+* Every data block of an array, except for the last one, has a data size of
+8176 bytes and every array in an array of arrays, except for the last one, has
+1021 entries. The Inbox Repair Tool (scanpst) rejects an array with a smaller
+data block ("Middle page not full") and rebuilds the node.
+
+=== The tables
+
+* The fill level of the table block with index i is stored in the nibble i of
+the fill level array: byte i / 2, the lower 4 bits for an even i. It is
+determined by the number of unused bytes in the table block: the bytes after
+the table block index.
+* The last table block of a table ends with its table block index. Every other
+table block is a data block of an array and therefore has a data size of 8176
+bytes, Outlook fills the bytes after the table block index with 0.
+* In the 7c table the values array is stored in the local descriptor with the
+identifier 0x3f if it does not fit in a table block. In that case the values
+array entries do not span data blocks: every data block, except for the last
+one, has a data size of 8176 bytes and contains as many whole entries as fit,
+the remainder of the data block is padding.
+* A cell with a size of 0 for a variable size value type, e.g. an empty string,
+has its bit set in the cell existence block and a value reference of 0.
+* A record entry value that is larger than 3580 bytes is stored in a local
+descriptor.
+* The row identifiers in the 7c tables of a folder (sub folders, sub messages
+and sub associated contents) are the node identifiers of the corresponding
+items. Outlook only shows the items that have a row in these tables, and
+calculates values like the message status from the row.
+
+=== The items
+
+* An empty PST file created by Outlook contains, besides the nodes required
+by `[MS-PST]` (section 2.7.1), the search domain object (0x261), the receive
+folder table (0x62b) and the search update queue (0x2226), the search criteria
+(0x2227) and the search contents table (0x2230) of the search folder 0x2223.
+* The Inbox Repair Tool (scanpst) of Outlook, observed with version 16.0,
+reports a file without the following nodes, which are not described by
+`[MS-PST]`, and adds them. All of them have the parent node identifier 0:
+** 0x64c, the outgoing queue table ("Missing the outgoing queue"): a 7c table
+without rows and with the columns 0x00390040, 0x0e100003, 0x0e140003,
+0x67f20003 and 0x67f30003;
+** 0x6b6, 0x6d7 and 0x6f8, table templates of the node identifier types 0x16,
+0x17 and 0x18 ("Missing template"): 7c tables without rows. 0x6b6 has the
+columns 0x0e330014, 0x0e370102, 0x0e380003, 0x6d7 the columns 0x001a001f,
+0x0e300102, 0x0e310102, 0x0e330014, 0x0e340102, 0x0e380003, 0x0e3e0102 and
+0x6f8 the columns 0x0e330014, 0x30070040, each besides 0x67f20003 and
+0x67f30003;
+** 0xc01, a 9c table ("HMP not found"): it maps the 16-byte value of the entry
+type 0x0e30 of folders and messages to their node identifier. The table has
+no record entries in a file in which no item has such a value;
+** 0xec1 ("Search folder (nid=EC1) missing update queue"): a node without
+data. In files that Outlook was working on it contains search update
+descriptors (`[MS-PST]` section 2.4.8.1).
+* Files created by recent versions of Outlook also contain the nodes 0xe01
+(a table with the type 0xcc in which a 32-bit value refers to a list of
+message node identifiers), 0xe41, 0xee1, 0xf01 and 0xf21. A file without them
+is accepted by Outlook and by the Inbox Repair Tool.
+* The name-to-id map of an empty PST file created by Outlook contains 35
+entries. libpff cannot read a file without the entry, GUID and string streams
+in the name-to-id map.
+* The record key in the message store (entry type 0x0ff9) is used as the
+provider identifier in all entry identifiers of the file, which consist of
+4 bytes flags, the 16 bytes of the record key and the 4 bytes node identifier.
+* The message size (entry type 0x0e08) and the attachment size (entry type
+0x0e20) are stored in the item and in its row in the corresponding 7c table.
+The message status (entry type 0x0e17) is only stored in the row of the
+sub messages table (`[MS-PST]` section 2.5.3).
+* The display to, CC and BCC values (entry types 0x0e04, 0x0e03 and 0x0e02)
+of a message contain the display names (entry type 0x3001) of the recipients
+of the recipient types 1, 2 and 3, in the order of the recipients table,
+separated by a semicolon and a space. The Inbox Repair Tool takes the 2 least
+significant bits of the recipient type (entry type 0x0c15) for this, the other
+bits are flags, e.g. 0x10000000 (MAPI_P1) of a resent message. A message
+without such a recipient has no such value or an empty one. Outlook stores the
+display BCC value as well, although `[MS-PST]` section 2.5.2.3 states that it
+is not stored. The Inbox Repair Tool creates these values from the recipients
+table, where it stops at the first display name that is larger than the data
+of a block (8176 bytes), and determines the message size with its values
+instead of the stored ones: it reports "Contents Table for ..., row doesn't
+match sub-object" if the message size differs by more than a tenth, which is
+the case for a message without the display BCC value of a larger number of BCC
+recipients. It reports a small message the same way if a row of the recipients
+table has no display name, an empty display name is accepted.
+* The message classes in the receive folder table consist of the characters
+0x20 to 0x7e and do not start or end with a period or contain two successive
+periods. The Inbox Repair Tool removes other rows ("bad message class").
+* The Inbox Repair Tool reports a message that has the submit flag (0x04) in
+its message flags (entry type 0x0e07) ("Message flags shouldn't have
+MSGFLAG_SUBMIT") and one without a creation time (entry type 0x3007) of the
+value type 0x0040 ("Missing PR_CREATION_TIME").
+* The Inbox Repair Tool does not accept a value of the value type 0x000a
+(error) in an item: without a message in its log it repairs the folder or
+message that contains one and scans the file a second time, for an attachment
+it reports "missing or invalid PR_ATTACH_SIZE" since it does not count the
+value. Files created by Outlook contain no value of this value type.
+* A value of an item that is also a column of a 7c table (the sub messages,
+sub associated contents and attachments table) and that is too large for
+the heap is stored once. The value of the item is the data of a local
+descriptor of the item and the value in the row is a local descriptor of the
+table that refers to the same data (block or data array) identifier. The
+reference count of that block in the (file) offset index is the number of
+its references plus 1 (`[MS-PST]` section 2.2.2.7.7.1): 3 for a value of
+a message and its row, more if the message is also part of search folders.
+Files created by Outlook store values of more than 1020 bytes as the data of
+a local descriptor. The Inbox Repair Tool reports a row that contains a copy
+of a value of 2048 bytes or more, or part of it, or no value ("Contents
+Table for ..., row doesn't match sub-object", "Attachment table for ..., row
+doesn't match sub-object"), except for the display to and CC values. libpff
+shares the data of such values from 2048 bytes on.
+* The values in the row of an item in a 7c table are copies of the values of
+the item, larger values are shared (see above).
+* Entry types in the range 0x6600 to 0x67ff are private to the message store
+provider and have a different meaning per item type.
+
+=== Writing order used by libpff
+
+libpff writes a new file from start to end. Data that was written is not
+changed, with one exception: the blocks of an item that was discarded or of
+a value that was replaced are overwritten and their file space is used again.
+
+* the blocks of the messages and attachments are written in the order they
+are provided, a block identifier is assigned when the block is written. Hence
+the order of the (file) offset index is the order of the blocks in the file;
+* the folders, the message store, the name-to-id map and the index B-trees are
+written when the file is finalized;
+* the allocation tables, the free maps and the density list are derived from
+the list of blocks and pages in the file and written next;
+* the file header is written last and its signature at the very end. Until then
+the file has no signature.
 
 == Corruption scenarios
 

@@ -44,6 +44,26 @@ struct libpff_item_tree
 	/* The root node
 	 */
 	libcdata_tree_node_t *root_node;
+
+	/* The node table
+	 * Which is a hash table with open addressing of the tree nodes
+	 * by descriptor identifier, it only exists while the item tree is created
+	 */
+	libcdata_tree_node_t **node_table;
+
+	/* The number of slots of the node table
+	 * Which is a power of 2
+	 */
+	uint32_t node_table_size;
+
+	/* The number of tree nodes in the node table
+	 */
+	uint32_t number_of_table_nodes;
+
+	/* The maximum number of slots of the node table
+	 * The node table is freed if it would grow beyond this size
+	 */
+	uint32_t maximum_node_table_size;
 };
 
 int libpff_item_tree_initialize(
@@ -52,6 +72,24 @@ int libpff_item_tree_initialize(
 
 int libpff_item_tree_free(
      libpff_item_tree_t **item_tree,
+     libcerror_error_t **error );
+
+int libpff_item_tree_node_table_get_node(
+     libpff_item_tree_t *item_tree,
+     uint32_t item_identifier,
+     libcdata_tree_node_t **item_tree_node,
+     libcerror_error_t **error );
+
+int libpff_item_tree_node_table_insert_node(
+     libpff_item_tree_t *item_tree,
+     uint32_t item_identifier,
+     libcdata_tree_node_t *item_tree_node,
+     libcerror_error_t **error );
+
+int libpff_item_tree_get_parent_node(
+     libpff_item_tree_t *item_tree,
+     uint32_t parent_identifier,
+     libcdata_tree_node_t **parent_node,
      libcerror_error_t **error );
 
 int libpff_item_tree_node_free_recovered(

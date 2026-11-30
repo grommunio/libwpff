@@ -97,9 +97,42 @@ libpff_la_SOURCES = \
 	libpff_types.h \
 	libpff_unused.h \
 	libpff_value_type.c libpff_value_type.h \
+	libpff_write_allocation_maps.c libpff_write_allocation_maps.h \
+	libpff_write_allocator.c libpff_write_allocator.h \
+	libpff_write_attachment.c libpff_write_attachment.h \
+	libpff_write_attachment_builder.c libpff_write_attachment_builder.h \
+	libpff_write_block_index.c libpff_write_block_index.h \
+	libpff_write_bth.c libpff_write_bth.h \
+	libpff_write_columns.c libpff_write_columns.h \
+	libpff_write_conversation.c libpff_write_conversation.h \
+	libpff_write_data_tree.c libpff_write_data_tree.h \
+	libpff_write_definitions.h \
+	libpff_write_file.c libpff_write_file.h \
+	libpff_write_file_header.c libpff_write_file_header.h \
+	libpff_write_folder.c libpff_write_folder.h \
+	libpff_write_folder_builder.c libpff_write_folder_builder.h \
+	libpff_write_handle.c libpff_write_handle.h \
+	libpff_write_heap.c libpff_write_heap.h \
+	libpff_write_index_tree.c libpff_write_index_tree.h \
+	libpff_write_io.c libpff_write_io.h \
+	libpff_write_item.c libpff_write_item.h \
+	libpff_write_message.c libpff_write_message.h \
+	libpff_write_message_builder.c libpff_write_message_builder.h \
+	libpff_write_name_to_id_map.c libpff_write_name_to_id_map.h \
+	libpff_write_ndb.c libpff_write_ndb.h \
+	libpff_write_node_index.c libpff_write_node_index.h \
+	libpff_write_property_context.c libpff_write_property_context.h \
+	libpff_write_property_set.c libpff_write_property_set.h \
+	libpff_write_store_builder.c libpff_write_store_builder.h \
+	libpff_write_sub_node_tree.c libpff_write_sub_node_tree.h \
+	libpff_write_table_context.c libpff_write_table_context.h \
+	libpff_write_trailer.c libpff_write_trailer.h \
+	libpff_write_transaction.c libpff_write_transaction.h \
+	libpff_write_value.c libpff_write_value.h \
 	pff_allocation_table.h \
 	pff_array.h \
 	pff_block.h \
+	pff_density_list.h \
 	pff_file_header.h \
 	pff_free_map.h \
 	pff_index_node.h \
