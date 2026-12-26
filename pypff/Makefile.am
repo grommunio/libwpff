@@ -49,7 +49,7 @@ pypff_la_SOURCES = \
 
 pypff_la_LIBADD = \
 	@LIBCERROR_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCDATA_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCSPLIT_LIBADD@ \

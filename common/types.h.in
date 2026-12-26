@@ -31,7 +31,7 @@
 /* Make sure to include inttypes.h or stdint.h before
  * PRI definitions are defined
  */
-#include <@PACKAGE@/types.h>
+#include <libpff/types.h>
 
 #if defined( WINAPI ) && ( defined( _UNICODE ) || defined( UNICODE ) )
 

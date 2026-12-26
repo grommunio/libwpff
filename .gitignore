@@ -125,6 +125,7 @@ stamp-h[1-9]
 /include/libpff/types.h
 /jpff/classnoinst.stamp
 /libpff.pc
+/libwpff.pc
 /libpff.spec
 /libpff/libpff.rc
 /libpff/libpff_definitions.h

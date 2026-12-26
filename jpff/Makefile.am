@@ -35,7 +35,7 @@ libjpff_la_SOURCES = \
 
 libjpff_la_LIBADD = \
 	@LIBCERROR_LIBADD@ \
-	../libpff/libpff.la
+	../libpff/libwpff.la
 
 libjpff_la_CPPFLAGS = $(JAVA_CPPFLAGS)
 libjpff_la_LDFLAGS  = -module -avoid-version $(JAVA_LDFLAGS)

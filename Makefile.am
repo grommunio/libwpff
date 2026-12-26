@@ -48,7 +48,7 @@ GETTEXT_FILES = \
 	po/Makevars.in
 
 PKGCONFIG_FILES = \
-	libpff.pc.in
+	libpff.pc.in libwpff.pc.in
 
 SETUP_PY_FILES = \
 	_build.py \
@@ -70,7 +70,7 @@ DISTCLEANFILES = \
 	config.status \
 	config.cache \
 	config.log \
-	libpff.pc \
+	libpff.pc libwpff.pc \
 	libpff.spec \
 	Makefile \
 	Makefile.in \
@@ -79,7 +79,7 @@ DISTCLEANFILES = \
 pkgconfigdir = $(libdir)/pkgconfig
 
 pkgconfig_DATA = \
-	libpff.pc
+	libpff.pc libwpff.pc
 
 check-build: all
 	cd $(srcdir)/tests && $(MAKE) check-build $(AM_MAKEFLAGS)

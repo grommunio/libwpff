@@ -33,7 +33,7 @@ file_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
@@ -51,7 +51,7 @@ folder_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
@@ -69,7 +69,7 @@ item_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
@@ -87,7 +87,7 @@ message_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
@@ -105,7 +105,7 @@ multi_value_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
@@ -123,7 +123,7 @@ record_entry_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
@@ -141,7 +141,7 @@ record_set_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
@@ -159,7 +159,7 @@ write_fuzzer_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \

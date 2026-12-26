@@ -21,9 +21,9 @@ AM_CPPFLAGS = \
 	@PTHREAD_CPPFLAGS@ \
 	@LIBPFF_DLL_EXPORT@
 
-lib_LTLIBRARIES = libpff.la
+lib_LTLIBRARIES = libwpff.la
 
-libpff_la_SOURCES = \
+libwpff_la_SOURCES = \
 	libpff.c \
 	libpff_allocation_table.c libpff_allocation_table.h \
 	libpff_attached_file_io_handle.c libpff_attached_file_io_handle.h \
@@ -141,7 +141,7 @@ libpff_la_SOURCES = \
 	pff_table_block.h \
 	pff_value_data.h
 
-libpff_la_LIBADD = \
+libwpff_la_LIBADD = \
 	@LIBCERROR_LIBADD@ \
 	@LIBCTHREADS_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
@@ -161,7 +161,7 @@ libpff_la_LIBADD = \
 	@ZLIB_LIBADD@ \
 	@PTHREAD_LIBADD@
 
-libpff_la_LDFLAGS = -no-undefined -version-info 1:0:0
+libwpff_la_LDFLAGS = -no-undefined -version-info 1:0:0
 
 EXTRA_DIST = \
 	libpff_definitions.h.in \
@@ -178,5 +178,5 @@ sources-local: $(BUILT_SOURCES)
 
 splint-local:
 	@echo "Running splint on libpff ..."
-	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(libpff_la_SOURCES)
+	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(libwpff_la_SOURCES)
 

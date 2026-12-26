@@ -1,9 +1,9 @@
 AC_PREREQ([2.71])
 
 AC_INIT(
-  [libpff],
-  [20261030],
-  [https://github.com/libyal/libpff/issues])
+  [libwpff],
+  [20261226],
+  [https://github.com/grommunio/libwpff])
 
 AC_CONFIG_SRCDIR(
   [include/libpff.h.in])
@@ -227,6 +227,7 @@ AC_CONFIG_FILES([common/types.h])
 AC_CONFIG_FILES([dpkg/changelog])
 AC_CONFIG_FILES([libpff/libpff.rc])
 AC_CONFIG_FILES([libpff.pc])
+AC_CONFIG_FILES([libwpff.pc])
 AC_CONFIG_FILES([libpff.spec])
 AC_CONFIG_FILES([pyproject.toml])
 dnl Generate test configuration files

@@ -148,7 +148,7 @@ pff_test_allocation_table_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_attached_file_io_handle_SOURCES = \
@@ -160,7 +160,7 @@ pff_test_attached_file_io_handle_SOURCES = \
 	pff_test_unused.h
 
 pff_test_attached_file_io_handle_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_attachment_SOURCES = \
@@ -172,7 +172,7 @@ pff_test_attachment_SOURCES = \
 
 pff_test_attachment_LDADD = \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_bit_stream_SOURCES = \
@@ -184,7 +184,7 @@ pff_test_bit_stream_SOURCES = \
 	pff_test_unused.h
 
 pff_test_bit_stream_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_block_descriptor_SOURCES = \
@@ -196,7 +196,7 @@ pff_test_block_descriptor_SOURCES = \
 	pff_test_unused.h
 
 pff_test_block_descriptor_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_block_tree_SOURCES = \
@@ -208,7 +208,7 @@ pff_test_block_tree_SOURCES = \
 	pff_test_unused.h
 
 pff_test_block_tree_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_block_tree_node_SOURCES = \
@@ -220,7 +220,7 @@ pff_test_block_tree_node_SOURCES = \
 	pff_test_unused.h
 
 pff_test_block_tree_node_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_checksum_SOURCES = \
@@ -230,7 +230,7 @@ pff_test_checksum_SOURCES = \
 	pff_test_unused.h
 
 pff_test_checksum_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_column_definition_SOURCES = \
@@ -242,7 +242,7 @@ pff_test_column_definition_SOURCES = \
 	pff_test_unused.h
 
 pff_test_column_definition_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_compression_SOURCES = \
@@ -253,7 +253,7 @@ pff_test_compression_SOURCES = \
 	pff_test_unused.h
 
 pff_test_compression_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_data_array_SOURCES = \
@@ -265,7 +265,7 @@ pff_test_data_array_SOURCES = \
 	pff_test_unused.h
 
 pff_test_data_array_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_data_array_entry_SOURCES = \
@@ -277,7 +277,7 @@ pff_test_data_array_entry_SOURCES = \
 	pff_test_unused.h
 
 pff_test_data_array_entry_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_data_block_SOURCES = \
@@ -299,7 +299,7 @@ pff_test_data_block_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_deflate_SOURCES = \
@@ -312,7 +312,7 @@ pff_test_deflate_SOURCES = \
 
 pff_test_deflate_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_descriptors_index_SOURCES = \
@@ -324,7 +324,7 @@ pff_test_descriptors_index_SOURCES = \
 	pff_test_unused.h
 
 pff_test_descriptors_index_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_encryption_SOURCES = \
@@ -335,7 +335,7 @@ pff_test_encryption_SOURCES = \
 	pff_test_unused.h
 
 pff_test_encryption_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_error_SOURCES = \
@@ -345,7 +345,7 @@ pff_test_error_SOURCES = \
 	pff_test_unused.h
 
 pff_test_error_LDADD = \
-	../libpff/libpff.la
+	../libpff/libwpff.la
 
 pff_test_file_SOURCES = \
 	pff_test_file.c \
@@ -369,7 +369,7 @@ pff_test_file_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCTHREADS_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
 	@PTHREAD_LIBADD@
@@ -393,7 +393,7 @@ pff_test_file_header_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_folder_SOURCES = \
@@ -404,7 +404,7 @@ pff_test_folder_SOURCES = \
 	pff_test_unused.h
 
 pff_test_folder_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_free_map_SOURCES = \
@@ -427,7 +427,7 @@ pff_test_free_map_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_huffman_tree_SOURCES = \
@@ -439,7 +439,7 @@ pff_test_huffman_tree_SOURCES = \
 	pff_test_unused.h
 
 pff_test_huffman_tree_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_index_SOURCES = \
@@ -451,7 +451,7 @@ pff_test_index_SOURCES = \
 	pff_test_unused.h
 
 pff_test_index_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_index_node_SOURCES = \
@@ -473,7 +473,7 @@ pff_test_index_node_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_index_value_SOURCES = \
@@ -486,7 +486,7 @@ pff_test_index_value_SOURCES = \
 	pff_test_unused.h
 
 pff_test_index_value_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_io_handle_SOURCES = \
@@ -498,7 +498,7 @@ pff_test_io_handle_SOURCES = \
 	pff_test_unused.h
 
 pff_test_io_handle_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_item_SOURCES = \
@@ -511,7 +511,7 @@ pff_test_item_SOURCES = \
 
 pff_test_item_LDADD = \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_item_descriptor_SOURCES = \
@@ -523,7 +523,7 @@ pff_test_item_descriptor_SOURCES = \
 	pff_test_unused.h
 
 pff_test_item_descriptor_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_item_tree_SOURCES = \
@@ -538,7 +538,7 @@ pff_test_item_tree_SOURCES = \
 
 pff_test_item_tree_LDADD = \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_item_values_SOURCES = \
@@ -550,7 +550,7 @@ pff_test_item_values_SOURCES = \
 	pff_test_unused.h
 
 pff_test_item_values_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_local_descriptor_value_SOURCES = \
@@ -562,7 +562,7 @@ pff_test_local_descriptor_value_SOURCES = \
 	pff_test_unused.h
 
 pff_test_local_descriptor_value_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_local_descriptors_SOURCES = \
@@ -574,7 +574,7 @@ pff_test_local_descriptors_SOURCES = \
 	pff_test_unused.h
 
 pff_test_local_descriptors_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_local_descriptors_node_SOURCES = \
@@ -596,7 +596,7 @@ pff_test_local_descriptors_node_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_local_descriptors_tree_SOURCES = \
@@ -619,7 +619,7 @@ pff_test_local_descriptors_tree_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_mapi_value_SOURCES = \
@@ -630,7 +630,7 @@ pff_test_mapi_value_SOURCES = \
 	pff_test_unused.h
 
 pff_test_mapi_value_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_message_SOURCES = \
@@ -641,7 +641,7 @@ pff_test_message_SOURCES = \
 	pff_test_unused.h
 
 pff_test_message_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_multi_value_SOURCES = \
@@ -653,7 +653,7 @@ pff_test_multi_value_SOURCES = \
 	pff_test_unused.h
 
 pff_test_multi_value_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_name_to_id_map_entry_SOURCES = \
@@ -665,7 +665,7 @@ pff_test_name_to_id_map_entry_SOURCES = \
 	pff_test_unused.h
 
 pff_test_name_to_id_map_entry_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_notify_SOURCES = \
@@ -676,7 +676,7 @@ pff_test_notify_SOURCES = \
 	pff_test_unused.h
 
 pff_test_notify_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_offsets_index_SOURCES = \
@@ -688,7 +688,7 @@ pff_test_offsets_index_SOURCES = \
 	pff_test_unused.h
 
 pff_test_offsets_index_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_read_items_SOURCES = \
@@ -698,7 +698,7 @@ pff_test_read_items_SOURCES = \
 	pff_test_read_items.c
 
 pff_test_read_items_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@
 
@@ -711,7 +711,7 @@ pff_test_record_entry_SOURCES = \
 	pff_test_unused.h
 
 pff_test_record_entry_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_record_set_SOURCES = \
@@ -723,7 +723,7 @@ pff_test_record_set_SOURCES = \
 	pff_test_unused.h
 
 pff_test_record_set_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_reference_descriptor_SOURCES = \
@@ -735,7 +735,7 @@ pff_test_reference_descriptor_SOURCES = \
 	pff_test_unused.h
 
 pff_test_reference_descriptor_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_support_SOURCES = \
@@ -761,7 +761,7 @@ pff_test_support_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_table_SOURCES = \
@@ -775,7 +775,7 @@ pff_test_table_SOURCES = \
 	pff_test_unused.h
 
 pff_test_table_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_table_block_index_SOURCES = \
@@ -787,7 +787,7 @@ pff_test_table_block_index_SOURCES = \
 	pff_test_unused.h
 
 pff_test_table_block_index_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_table_header_SOURCES = \
@@ -799,7 +799,7 @@ pff_test_table_header_SOURCES = \
 	pff_test_unused.h
 
 pff_test_table_header_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_table_index_value_SOURCES = \
@@ -811,7 +811,7 @@ pff_test_table_index_value_SOURCES = \
 	pff_test_unused.h
 
 pff_test_table_index_value_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_tools_info_handle_SOURCES = \
@@ -825,7 +825,7 @@ pff_test_tools_info_handle_SOURCES = \
 pff_test_tools_info_handle_LDADD = \
 	@LIBFDATETIME_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_tools_output_SOURCES = \
@@ -836,7 +836,7 @@ pff_test_tools_output_SOURCES = \
 	pff_test_unused.h
 
 pff_test_tools_output_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@ \
 	@LIBINTL@
 
@@ -848,7 +848,7 @@ pff_test_tools_signal_SOURCES = \
 	pff_test_unused.h
 
 pff_test_tools_signal_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_value_type_SOURCES = \
@@ -859,7 +859,7 @@ pff_test_value_type_SOURCES = \
 	pff_test_value_type.c
 
 pff_test_value_type_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_allocation_maps_SOURCES = \
@@ -882,7 +882,7 @@ pff_test_write_allocation_maps_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_allocator_SOURCES = \
@@ -894,7 +894,7 @@ pff_test_write_allocator_SOURCES = \
 	pff_test_write_allocator.c
 
 pff_test_write_allocator_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_api_SOURCES = \
@@ -917,7 +917,7 @@ pff_test_write_api_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_attachment_SOURCES = \
@@ -938,7 +938,7 @@ pff_test_write_attachment_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_block_index_SOURCES = \
@@ -950,7 +950,7 @@ pff_test_write_block_index_SOURCES = \
 	pff_test_write_block_index.c
 
 pff_test_write_block_index_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_bth_SOURCES = \
@@ -976,7 +976,7 @@ pff_test_write_bth_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_columns_SOURCES = \
@@ -988,7 +988,7 @@ pff_test_write_columns_SOURCES = \
 	pff_test_write_columns.c
 
 pff_test_write_columns_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_data_tree_SOURCES = \
@@ -1013,7 +1013,7 @@ pff_test_write_data_tree_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_file_SOURCES = \
@@ -1036,7 +1036,7 @@ pff_test_write_file_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_file_header_SOURCES = \
@@ -1047,7 +1047,7 @@ pff_test_write_file_header_SOURCES = \
 	pff_test_write_file_header.c
 
 pff_test_write_file_header_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_heap_SOURCES = \
@@ -1073,7 +1073,7 @@ pff_test_write_heap_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_index_tree_SOURCES = \
@@ -1095,7 +1095,7 @@ pff_test_write_index_tree_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_io_SOURCES = \
@@ -1117,7 +1117,7 @@ pff_test_write_io_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_message_SOURCES = \
@@ -1139,7 +1139,7 @@ pff_test_write_message_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_name_to_id_map_SOURCES = \
@@ -1163,7 +1163,7 @@ pff_test_write_name_to_id_map_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_ndb_SOURCES = \
@@ -1185,7 +1185,7 @@ pff_test_write_ndb_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_ndb_file_SOURCES = \
@@ -1210,7 +1210,7 @@ pff_test_write_ndb_file_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_node_index_SOURCES = \
@@ -1222,7 +1222,7 @@ pff_test_write_node_index_SOURCES = \
 	pff_test_write_node_index.c
 
 pff_test_write_node_index_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_property_context_SOURCES = \
@@ -1248,7 +1248,7 @@ pff_test_write_property_context_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_property_set_SOURCES = \
@@ -1274,7 +1274,7 @@ pff_test_write_property_set_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_read_SOURCES = \
@@ -1286,7 +1286,7 @@ pff_test_write_read_SOURCES = \
 	pff_test_write_read.c
 
 pff_test_write_read_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_stress_SOURCES = \
@@ -1307,7 +1307,7 @@ pff_test_write_stress_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_sub_node_tree_SOURCES = \
@@ -1332,7 +1332,7 @@ pff_test_write_sub_node_tree_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_table_context_SOURCES = \
@@ -1359,7 +1359,7 @@ pff_test_write_table_context_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_trailer_SOURCES = \
@@ -1380,7 +1380,7 @@ pff_test_write_trailer_LDADD = \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_transaction_SOURCES = \
@@ -1392,7 +1392,7 @@ pff_test_write_transaction_SOURCES = \
 	pff_test_write_transaction.c
 
 pff_test_write_transaction_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_value_SOURCES = \
@@ -1404,7 +1404,7 @@ pff_test_write_value_SOURCES = \
 	pff_test_write_value.c
 
 pff_test_write_value_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 pff_test_write_variants_SOURCES = \
@@ -1416,7 +1416,7 @@ pff_test_write_variants_SOURCES = \
 	pff_test_write_variants.c
 
 pff_test_write_variants_LDADD = \
-	../libpff/libpff.la \
+	../libpff/libwpff.la \
 	@LIBCERROR_LIBADD@
 
 AUTOM4TE = autom4te

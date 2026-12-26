@@ -1,7 +1,8 @@
 include_HEADERS = \
 	libpff.h
 
-pkginclude_HEADERS = \
+didir = ${includedir}/libpff
+di_HEADERS = \
 	libpff/codepage.h \
 	libpff/definitions.h \
 	libpff/error.h \
